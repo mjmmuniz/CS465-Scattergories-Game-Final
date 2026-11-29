@@ -1,12 +1,12 @@
 import React from 'react';
 
-export default function Button(props) {
-    const {label, type, className, onClick} = props;
+export default function ClickButton(props) {
+    const {type, onClick, className, label} = props;
     return (
         <button
             type={type}
-            className={className}
             onClick={onClick}
+            className={className}
         >
             {label}
         </button>

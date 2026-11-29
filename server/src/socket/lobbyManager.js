@@ -15,4 +15,20 @@ module.exports = function manageLobby(io, socket) {
         });
         io.to(room.code).emit('room_updated', room);
     });
+
+    socket.on('join_room', ({ roomCode, username } = {}) => {
+        const result = roomManager.addPlayer(roomCode, socket.id, username);
+
+        if (result.error) {
+            socket.emit('room_error', { message: result.error });
+            return;
+        }
+
+        socket.join(result.room.code);
+        socket.emit('room_joined', {
+            roomCode: result.room.code,
+            room: result.room
+        });
+        io.to(result.room.code).emit('room_updated', result.room);
+    })
 };
