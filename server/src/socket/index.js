@@ -14,5 +14,9 @@ module.exports = function useSocketHandlers(io) {
                 io.to(cleanUp.code).emit('room_updated', cleanUp.room);
             }
         });
+
+        socket.on('connect_error', (err) => {
+            console.error('socket connect_error:', err.message);
+        })
     });
 };

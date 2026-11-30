@@ -2,6 +2,7 @@
 
 const MIN_CODE = 1000;
 const MAX_CODE = 9999;
+const ALPHABET = 'ABCDEFGHIJKLMNOPRSTVWY'.split('');
 
 class roomManager {
     constructor() {
@@ -23,22 +24,36 @@ class roomManager {
         code = String(code);
         return code;
     }
+
+    getFirstLetter(usedLetters) {
+        console.log('entered first letter func');
+        const validPool = ALPHABET.filter((char) => !usedLetters.includes(char));
+        const pool = validPool.length > 0 ? validPool : ALPHABET;
+        const letter = pool[Math.floor(Math.random() * pool.length)];
+        const allUsedLetters = validPool.length > 0 ? [...usedLetters, letter] : [letter];
+    
+        return { letter, allUsedLetters };
+    }
     
     // create and return room 
     createRoom(hostSocketId, username) {
         const code = this.createCode();
+        const { letter, allUsedLetters } = this.getFirstLetter([]);
+
         const room = {
             code,
             hostId: hostSocketId,
             phase: 'lobby',
-            letter: null,
-            categories: [],
+            letter,
+            usedLetters: allUsedLetters,
+            catergories: [],
+            usedCatergories: [],
             players: [
                 {
                     id: hostSocketId,
-                    username: username,
+                    username,
                     isHost: true,
-                    ready: true,
+                    isReady: true,
                     score: 0
                 }
             ],
@@ -113,7 +128,7 @@ class roomManager {
     }
 
     // ready up to start game
-    readyUp(code) {
+    readyUp(code, socketId) {
         const room = this.joinRoom(code);
         
         //if room does not exist
@@ -130,6 +145,36 @@ class roomManager {
         return {room, player};
     }
 
+    getLetter(code, socketId) {
+        const room = this.rooms.get(code);
+        console.log("currrent letter:", room.letter);
+        
+        if (!room) {
+            return { error : 'room not found' };
+        }
+        console.log("room found currrent letter:", room.letter);
+        console.log('host id: ', room.hostId);
+        console.log('socket id: ', socketId);
+        
+        if (room.hostId !== socketId) {
+            return { error : 'only host can re-roll' };
+        }
+        console.log("host verified currrent letter:", room.letter);
+
+        if (room.phase !== 'lobby') {
+            return { error : 're-roll can only occur in lobby' };
+        }
+
+        console.log("phase verified currrent letter:", room.letter);
+
+        const { letter, allUsedLetters } = this.getFirstLetter(room.usedLetters);
+        room.letter = letter;
+        room.usedLetters = allUsedLetters;
+
+        console.log("new letter: ", room.letter);
+
+        return { room };
+    }
     
 }
 

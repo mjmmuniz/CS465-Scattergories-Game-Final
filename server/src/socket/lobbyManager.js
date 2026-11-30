@@ -14,6 +14,7 @@ module.exports = function manageLobby(io, socket) {
             roomCode: room.code,
             room
         });
+
         io.to(room.code).emit('room_updated', room);
     });
 
@@ -32,7 +33,18 @@ module.exports = function manageLobby(io, socket) {
             room: result.room
         });
         io.to(result.room.code).emit('room_updated', result.room);
-    })
+    });
+
+    socket.on('get_letter', ({ roomCode } = {}) => {
+        const result = roomManager.getLetter(roomCode, socket.id);
+
+        if (result.error) {
+            socket.emit('room_error', { message: result.error });
+            return;
+        }
+    
+        io.to(roomCode).emit('room_updated', result.room);
+    });
 
     socket.on('ready_game', ({ roomCode } = {}) => {
         const result = roomManager.readyUp(roomCode, socket.id);
