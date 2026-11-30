@@ -1,3 +1,5 @@
+// home screen to create a game, join a game, and see instructions
+
 import { useEffect, useState } from 'react';
 import ClickButton from '../components/ClickButton';
 import SubmitButton from '../components/SubmitButton';
@@ -16,6 +18,7 @@ export default function Home({ onRoomJoined }) {
             console.log('room joined');
             setErrorMessage('');
             if (onRoomJoined) {
+                // executes handleRoomJoined function in App.jsx
                 onRoomJoined({ roomCode, room });
             }
         };
@@ -35,14 +38,13 @@ export default function Home({ onRoomJoined }) {
 
     //create info is gathered
     const handleCreate=(e) => {
-        console.log('create button pressed in create');
         e.preventDefault();
         setErrorMessage('');
+        console.log('socket state: ', socket.connected, socket.id);
         socket.emit('create_room', { username });
     };
 
     const handleJoin=(e) => {
-        console.log('join button pressed');
         e.preventDefault();
         setErrorMessage('');
         socket.emit('join_room', { username, roomCode });
@@ -80,9 +82,7 @@ export default function Home({ onRoomJoined }) {
                     />
                     <SubmitButton
                         label={'Create lobby'}
-                        type={'submit'}
-                        onClick={() => console.log('clicked create game w username')}
-                        
+                        className='' 
                     />
                 </form> 
                 <ClickButton
@@ -122,9 +122,7 @@ export default function Home({ onRoomJoined }) {
                     />
                     <SubmitButton
                         label={'Join lobby'}
-                        type={'submit'}
-                        onClick={() => console.log('clicked create game w username')}
-                        
+                        className='' 
                     />
                     <ClickButton
                     label={'Back'}

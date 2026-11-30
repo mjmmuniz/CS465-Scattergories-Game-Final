@@ -44,8 +44,7 @@ class roomManager {
             ],
         }
         
-        console.log(code);
-        console.log("room created!");
+        console.log("room created:", code);
         this.rooms.set(code, room);
         return room;
     }
@@ -76,6 +75,7 @@ class roomManager {
             score: 0 
         };
 
+        console.log("room joined:", code, username);
         room.players.push(player);
         return {room, player};
     }

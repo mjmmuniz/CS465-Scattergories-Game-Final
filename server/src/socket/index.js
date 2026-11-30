@@ -1,9 +1,10 @@
-const lobbyHandler = require('./lobbyManager');
+const lobbyManager = require('./lobbyManager');
 
 module.exports = function useSocketHandlers(io) {
     io.on('connection', (socket) => {
         console.log('client connected: ', socket.id);
-        //lobbyHandler(io, socket);
+        
+        lobbyManager(io, socket);
 
         socket.on('disconnect', () => {
             console.log('client disconnected: ', socket.id);
