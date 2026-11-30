@@ -26,7 +26,6 @@ class roomManager {
     }
 
     getFirstLetter(usedLetters) {
-        console.log('entered first letter func');
         const validPool = ALPHABET.filter((char) => !usedLetters.includes(char));
         const pool = validPool.length > 0 ? validPool : ALPHABET;
         const letter = pool[Math.floor(Math.random() * pool.length)];
@@ -90,7 +89,7 @@ class roomManager {
             score: 0 
         };
 
-        console.log("room joined:", code, username);
+        console.log("room joined:", code);
         room.players.push(player);
         return {room, player};
     }
@@ -129,31 +128,22 @@ class roomManager {
 
     getLetter(code, socketId) {
         const room = this.rooms.get(code);
-        console.log("currrent letter:", room.letter);
         
         if (!room) {
             return { error : 'room not found' };
         }
-        console.log("room found currrent letter:", room.letter);
-        console.log('host id: ', room.hostId);
-        console.log('socket id: ', socketId);
 
         if (room.hostId !== socketId) {
             return { error : 'only host can re-roll' };
         }
-        console.log("host verified currrent letter:", room.letter);
 
         if (room.phase !== 'lobby') {
             return { error : 're-roll can only occur in lobby' };
         }
 
-        console.log("phase verified currrent letter:", room.letter);
-
         const { letter, allUsedLetters } = this.getFirstLetter(room.usedLetters);
         room.letter = letter;
         room.usedLetters = allUsedLetters;
-
-        console.log("new letter: ", room.letter);
 
         return { room };
     }
@@ -182,21 +172,17 @@ class roomManager {
     }
 
     startGame(code, socketId) {
-        console.log('reaching startGame in roomManager.js');
         const room = this.joinRoom(code);
         if (!room) {
-            console.log('1');
             return { error : 'room not found' };
         }
         if (room.hostId !== socketId) {
-            console.log('2');
             return { error : 'only host can start game' };
         }
         if (room.players.length < 2) {
-            console.log('3');
             return { error : 'not enough players to start game'};
         }
-        console.log('past three if statememnts in startGame roomMan.js');
+        
         const otherPlayers = room.players.filter((player) => player.id !== socketId);
         const othersReady = otherPlayers.every((player) => Boolean(player.isReady));
         if (!othersReady) {
@@ -209,7 +195,7 @@ class roomManager {
         }
 
         room.phase = 'gameplay';
-        console.log('set view to gameplay');
+        console.log('entering gameplay');
         return { room };
     }
 }

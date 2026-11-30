@@ -6,7 +6,6 @@ const roomManager = require('../state/roomManager');
 
 module.exports = function manageLobby(io, socket) {
     socket.on('create_room', ({ username } = {}) => {
-        console.log('create_room received from:', username);
         const room = roomManager.createRoom(socket.id, username);
         socket.join(room.code);
 
@@ -26,7 +25,6 @@ module.exports = function manageLobby(io, socket) {
             return;
         }
 
-        console.log('join_room received from:', username);
         socket.join(result.room.code);
         socket.emit('room_joined', {
             roomCode: result.room.code,
@@ -58,7 +56,6 @@ module.exports = function manageLobby(io, socket) {
     });
 
     socket.on('start_game', ({ roomCode } = {}) => {
-        console.log('reaching start_game in lobbyManager.js');
         const result = roomManager.startGame(roomCode, socket.id);
 
         if (result.error) {

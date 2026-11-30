@@ -1,5 +1,3 @@
-import React from 'react';
-
 export default function ClickButton(props) {
     const {type, onClick, className, label} = props;
     return (

@@ -36,7 +36,6 @@ export default function App() {
       setRoomError(message || 'something went wrong in the lobby');
     };
 
-
     socket.on('room_updated', handleRoomUpdated);
     socket.on('room_error', handleRoomError);
 
