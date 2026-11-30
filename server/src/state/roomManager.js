@@ -80,6 +80,38 @@ class roomManager {
         return {room, player};
     }
 
+    removePlayer(socketId) {
+        const entry = Array.from(this.rooms.entries()). find(([, room]) =>
+            room.players.some((player) => player.id === socketId)
+        );
+
+        if (!entry) {
+            return null;
+        }
+
+        const [code, room] = entry;
+        const playerIndex = room.players.findIndex((player) => player.id === socketId);
+
+        if (playerIndex === -1) {
+            return null;
+        }
+
+        const [removedPlayer] = room.players.splice(playerIndex, 1);
+
+        if (room.players.length === 0) {
+            this.rooms.delete(code);
+            return { code, room: null, removedPlayer, roomDeleted: true };
+        }
+
+        if (room.hostId === socketId) {
+            room.hostId = room.players[0].id;
+            room.players[0].isHost = true;
+            room.players[0].isReady = true;
+        }
+
+        return { code, room, removedPlayer, roomDeleted: false };
+    }
+
     // ready up to start game
     readyUp(code) {
         const room = this.joinRoom(code);
@@ -97,6 +129,8 @@ class roomManager {
         player.isReady = !player.isReady;
         return {room, player};
     }
+
+    
 }
 
 module.exports = new roomManager();

@@ -1,3 +1,4 @@
+const roomManager = require('../state/roomManager');
 const lobbyManager = require('./lobbyManager');
 
 module.exports = function useSocketHandlers(io) {
@@ -8,6 +9,10 @@ module.exports = function useSocketHandlers(io) {
 
         socket.on('disconnect', () => {
             console.log('client disconnected: ', socket.id);
+            const cleanUp = roomManager.removePlayer(socket.id);
+            if (cleanUp && !cleanUp.roomDeleted && cleanUp.room) {
+                io.to(cleanUp.code).emit('room_updated', cleanUp.room);
+            }
         });
     });
 };

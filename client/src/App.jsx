@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import './styles/App.css';
 import { socket } from './Socket';
 import Home from './views/Home';
+import Lobby from './views/Lobby';
 
 export default function App() {
   const [view, setView] = useState('home'); // home, lobby, gameplay, voting, results
@@ -43,9 +44,11 @@ export default function App() {
 
   if (view === 'lobby' && room) {
     return (
-      <section>
-        <p>Room Code: {roomCode} --- Phase: {room.phase}</p>
-      </section>
+      <Lobby
+        room={room}
+        roomCode={roomCode}
+        currSocketId={socket.id}
+      />
     );
   }
 
