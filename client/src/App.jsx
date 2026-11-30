@@ -6,15 +6,18 @@ import './styles/App.css';
 import { socket } from './Socket';
 import Home from './views/Home';
 import Lobby from './views/Lobby';
+import ClickButton from './components/ClickButton';
 
 export default function App() {
   const [view, setView] = useState('home'); // home, lobby, gameplay, voting, results
   const [room, setRoom] = useState(null);
   const [roomCode, setRoomCode] = useState(null);
+  const [roomError, setRoomError] = useState(null);
 
   // socket events
   useEffect(() => {
     const handleRoomUpdated = (updatedRoom) => { // updatedRoom emitted from lobbyManager
+      setRoomError(null);
       setRoom(updatedRoom);
       setRoomCode(updatedRoom.code);
 
@@ -29,9 +32,17 @@ export default function App() {
       }
     };
 
+    const handleRoomError = ({ message } = {}) => {
+      setRoomError(message || 'something went wrong in the lobby');
+    };
+
+
     socket.on('room_updated', handleRoomUpdated);
+    socket.on('room_error', handleRoomError);
+
     return () => {
       socket.off('room_updated', handleRoomUpdated);
+      socket.off('room_error', handleRoomError);
     };
   }, []);
 
@@ -42,8 +53,10 @@ export default function App() {
     setView('lobby');
   };
 
+  let currView = <Home onRoomJoined={handleRoomJoined} />;
+
   if (view === 'lobby' && room) {
-    return (
+    currView = (
       <Lobby
         room={room}
         roomCode={roomCode}
@@ -52,9 +65,29 @@ export default function App() {
     );
   }
 
+  if (view == 'gameplay' && room) {
+    currView = (
+      <div>
+        <h1>Gameplay</h1>
+      </div>
+    );
+  }
   // passing handleRoomJoined function as a prop to Home
   return (
-    <Home onRoomJoined={handleRoomJoined} />
+    <div>
+      {roomError && (
+        <div role='alert'>
+          <span>{roomError}</span>
+          <ClickButton
+            label={'dismiss'}
+            type={'button'}
+            onClick={() => setRoomError(null)}
+            className={''}
+          />
+        </div>
+      )}
+      {currView}
+    </div>
   ); 
 
 }

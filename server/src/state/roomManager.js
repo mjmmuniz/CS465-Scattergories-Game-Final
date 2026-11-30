@@ -17,11 +17,11 @@ class roomManager {
         // generate number between 1000-9999
         do {
             code = Math.floor(Math.random() * (MAX_CODE - MIN_CODE + 1)) + MIN_CODE;
+            // stringify the number code
+            code = String(code);
             attempts += 1;
         } while (this.rooms.has(code) && attempts < 25);
-
-        // stringify the number code
-        code = String(code);
+        
         return code;
     }
 
@@ -46,14 +46,14 @@ class roomManager {
             phase: 'lobby',
             letter,
             usedLetters: allUsedLetters,
-            catergories: [],
-            usedCatergories: [],
+            categories: [],
+            usedCategories: [],
             players: [
                 {
                     id: hostSocketId,
                     username,
                     isHost: true,
-                    isReady: true,
+                    isReady: false,
                     score: 0
                 }
             ],
@@ -121,28 +121,10 @@ class roomManager {
         if (room.hostId === socketId) {
             room.hostId = room.players[0].id;
             room.players[0].isHost = true;
-            room.players[0].isReady = true;
+            room.players[0].isReady = false;
         }
 
         return { code, room, removedPlayer, roomDeleted: false };
-    }
-
-    // ready up to start game
-    readyUp(code, socketId) {
-        const room = this.joinRoom(code);
-        
-        //if room does not exist
-        if (!room) {
-            return { error : 'room not found' };
-        }
-
-        const player = room.players.find((p) => p.id === socketId);
-        if (!player) {
-            return { error: 'player not in room' };
-        }
-
-        player.isReady = !player.isReady;
-        return {room, player};
     }
 
     getLetter(code, socketId) {
@@ -155,7 +137,7 @@ class roomManager {
         console.log("room found currrent letter:", room.letter);
         console.log('host id: ', room.hostId);
         console.log('socket id: ', socketId);
-        
+
         if (room.hostId !== socketId) {
             return { error : 'only host can re-roll' };
         }
@@ -176,6 +158,60 @@ class roomManager {
         return { room };
     }
     
+    // ready up to start game
+    readyUp(code, socketId) {
+        const room = this.joinRoom(code);
+        //if room does not exist
+        if (!room) {
+            return { error : 'room not found' };
+        }
+        if (room.phase !== 'lobby') {
+            return { error : 'no longer in lobby'};
+        }
+        const player = room.players.find((p) => p.id === socketId);
+        if (!player) {
+            return { error: 'player not in room' };
+        }
+        if (player.isReady)
+        {
+            return {room, player};
+        }
+
+        player.isReady = true;
+        return {room, player};
+    }
+
+    startGame(code, socketId) {
+        console.log('reaching startGame in roomManager.js');
+        const room = this.joinRoom(code);
+        if (!room) {
+            console.log('1');
+            return { error : 'room not found' };
+        }
+        if (room.hostId !== socketId) {
+            console.log('2');
+            return { error : 'only host can start game' };
+        }
+        if (room.players.length < 2) {
+            console.log('3');
+            return { error : 'not enough players to start game'};
+        }
+        console.log('past three if statememnts in startGame roomMan.js');
+        const otherPlayers = room.players.filter((player) => player.id !== socketId);
+        const othersReady = otherPlayers.every((player) => Boolean(player.isReady));
+        if (!othersReady) {
+            return { error : 'all players need to be ready to start game'};
+        }
+
+        const host = room.players.find((player) => player.id === socketId);
+        if (host) {
+            host.isReady = true;
+        }
+
+        room.phase = 'gameplay';
+        console.log('set view to gameplay');
+        return { room };
+    }
 }
 
 module.exports = new roomManager();

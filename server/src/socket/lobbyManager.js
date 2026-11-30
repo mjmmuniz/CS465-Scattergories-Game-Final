@@ -58,7 +58,8 @@ module.exports = function manageLobby(io, socket) {
     });
 
     socket.on('start_game', ({ roomCode } = {}) => {
-        const result = roomManager.readyUp(roomCode, socket.id);
+        console.log('reaching start_game in lobbyManager.js');
+        const result = roomManager.startGame(roomCode, socket.id);
 
         if (result.error) {
             socket.emit('room_error', { message: result.error });
@@ -67,4 +68,6 @@ module.exports = function manageLobby(io, socket) {
 
         io.to(result.room.code).emit('room_updated', result.room);
     });
+
+    
 };
