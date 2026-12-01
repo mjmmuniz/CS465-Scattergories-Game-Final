@@ -39,15 +39,7 @@ export default function Voting() {
       </h2>
 
       {otherAnswers.map((answer) =>
-        answer.words
-          .filter((word) => word !== "")
-          .map((word) => (
-            <VoteCard
-              key={`${answer.playerId}-${word}`}
-              word={word}
-              username={getUserName(answer.playerId)}
-            />
-          )),
+        <VoteCard key={answer.playerId} username={getUserName(answer.playerId)} words={answer.words}/>
       )}
 
       <button type="button" className="submit-button">
