@@ -7,6 +7,7 @@ import { socket } from './Socket';
 import Home from './views/Home';
 import Lobby from './views/Lobby';
 import ClickButton from './components/ClickButton';
+import './styles/styles.css';
 
 export default function App() {
   const [view, setView] = useState('home'); // home, lobby, gameplay, voting, results
