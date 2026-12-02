@@ -12,10 +12,11 @@
     --purple: #6F188C;
     --yellow: #FFED9E;
 
+    --border-width: 1px;
 }
- 
-h1 {
-    font-family: var(--font-sans);
+
+body {
+    background-color: var(--off-white);
 }
 
 

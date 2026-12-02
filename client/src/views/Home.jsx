@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import ClickButton from '../components/ClickButton';
 import SubmitButton from '../components/SubmitButton';
 import { socket } from '../Socket';
+import '../styles/styles.css';
 
 export default function Home({ onRoomJoined }) {
     const [createGame, setCreateGame] = useState(false);
