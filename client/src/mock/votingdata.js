@@ -31,3 +31,10 @@ export const round = {
     },
   ],
 };
+
+export const score = [
+  {playerId: 'pp1', username: 'maria', points: 14},
+  {playerId: 'pp2', username: 'brie', points: 21},
+  {playerId: 'pp3', username: 'van', points: 6},
+  {playerId: 'pp4', username: 'ellie', points: 2},
+];

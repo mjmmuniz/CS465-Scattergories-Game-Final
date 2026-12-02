@@ -16,7 +16,7 @@
 .voting-subtitle {
   margin: 0.25rem 0 1.25rem;
   color: #777;
-  font-size: 0.85rem;
+  font-size: 0.75rem;
 }
 
 .category-title {
@@ -52,24 +52,11 @@
 }
 .vote-user {
   margin: 0.15rem 0 0;
-  color: #888;
-  font-size: 0.75rem;
-}
+  color: #333;
+  font-size: 0.95rem;
+  font-weight: bold;
 
-/* .vote-badge {
-  border: 1px solid #ccc;
-  border-radius: 999px;
-  padding: 0.1rem 0.5rem;
-  font-size: 0.7rem;
 }
-.vote-badge.valid {
-  border-color: #2e9e5b;
-  color: #2e9e5b;
-}
-.vote-badge.invalid {
-  border-color: #d64545;
-  color: #d64545;
-} */
 
 .vote-buttons {
   display: flex;
@@ -85,11 +72,6 @@
   border-radius: 999px;
   cursor: pointer;
 }
-/* .vote-buttons button.selected {
-  background: #6d3fe6;
-  border-color: #6d3fe6;
-  color: #fff; */
-/* } */
 
 .vote-row {
   padding: 0.6rem 0;

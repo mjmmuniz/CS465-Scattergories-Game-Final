@@ -3,6 +3,7 @@ import './styles/App.css';
 import { socket } from './Socket';
 import Home from './views/Home';
 import Voting from './pages/voting';
+//import Results from './pages/results';
 
 function App() {
 
@@ -11,6 +12,7 @@ function App() {
     <h1>Scattergories</h1>
     <Home />
     <Voting />
+    {/* <Results /> */}
     </div>
   ); 
 }

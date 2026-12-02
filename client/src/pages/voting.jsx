@@ -4,10 +4,21 @@
 import VoteCard from "../components/votecard";
 import { round } from "../mock/votingdata";
 import "../styles/voting.css";
+import { useState } from "react";
 
 export default function Voting() {
-  const category = round.categories[0];
+  
+  const [categoryIndex, setCategoryIndex] = useState(0);
+  const category = round.categories[categoryIndex];
+  const isLast = categoryIndex === round.categories.length - 1;
 
+  const handleSubmit = () => {
+    if (isLast) {
+      //results
+      return;
+    }
+    setCategoryIndex(categoryIndex + 1);
+  };
   //only shows other players answers
   const otherAnswers = category.answers.filter((answer) => {
     if (answer.playerId === round.currentPlayerId) {
@@ -39,11 +50,11 @@ export default function Voting() {
       </h2>
 
       {otherAnswers.map((answer) =>
-        <VoteCard key={answer.playerId} username={getUserName(answer.playerId)} words={answer.words}/>
+        <VoteCard key={`${category.id}-${answer.playerId}`} username={getUserName(answer.playerId)} words={answer.words}/>
       )}
 
-      <button type="button" className="submit-button">
-        Submit votes
+      <button type="button" className="submit-button" onClick={handleSubmit}>
+        {isLast ? "see results" : "Submit votes"}
       </button>
     </div>
   );
