@@ -1,0 +1,330 @@
+* {
+  box-sizing: border-box;
+}
+
+/* ------------------------------  website color palette ------------------------------ */
+:root {
+  /* neutrals */
+  --ink: #011627;
+  --brown: #774936;
+  --tan: #D5BFAF;
+  --white: #F5EBE0;
+
+
+  /* full color */
+  --light-pink: #FAC7D4;
+  --pink: #F58EA8;
+  --dark-pink: #F2698B;
+  --red: #F94144;
+  --orange: #F3722C;
+  --light-orange: #F8961E;
+  --yellow: #F9C74F;
+  --green: #90BE6D;
+  --teal: #43AA8B;
+  --cyan: #4D908E;
+  --blue: #277DA1;
+  --slate: #577590;
+
+}
+
+/* ------------------------------ TEXT STYLES ------------------------------ */
+.title {
+  font-family: 'Jersey 15', sans-serif;
+  font-size: 5em;
+  font-weight: 400;
+  color: var(--ink);
+  background-color: transparent;
+  text-align: center;
+  overflow-wrap: break-word;
+  text-shadow:
+    4px -4px 5px var(--white),
+    -4px -4px 5px var(--white),
+    -4px 4px 5px var(--white),
+    4px 4px 5px var(--white);
+}
+
+.subtitle {
+  font-family: 'Jersey 15', sans-serif;
+  font-size: 4em;
+  font-weight: 400;
+  color: var(--ink);
+  overflow-wrap: break-word;
+  text-shadow:
+    3px -3px 4px var(--white),
+    -3px -3x 4px var(--white),
+    -3px 3px 4px var(--white),
+    3px 3px 4px var(--white);
+}
+
+/* ------------ */
+
+h1 {
+  font-family: 'Jersey 15', sans-serif;
+  font-size: 3em;
+  font-weight: 400;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+h2 {
+  font-family: 'Jersey 15', sans-serif;
+  font-size: 2em;
+  font-weight: 400;
+  color: var(--ink);
+  font-style: italic;
+  overflow-wrap: break-word;
+}
+
+/*
+h3 {
+  font-family: 'Jersey 15', sans-serif;
+  font-size: 1.5em;
+  font-weight: 400;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+h4 {
+  font-family: 'Jersey 15', sans-serif;
+  font-size: 1.1em;
+  font-weight: 400;
+  color: var(--ink);
+  font-style: italic;
+  overflow-wrap: break-word;
+}
+  */
+
+/* ------------ */
+
+body {
+  font-family: 'Jersey 15', sans-serif;
+  font-size: 2em;
+  font-weight: 300;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+/* general style */
+p {
+  font-family: 'Jersey 15', sans-serif;
+  font-size: 2em;
+  font-weight: 300;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+/* ------------------------------ PAGE FORMAT STYLES ------------------------------ */
+.title-background {
+  background-image: url("scattegories/game\ pattern.png");
+  background-size: contain;
+  border-radius: 5px;
+  max-height: 300px;
+}
+
+/* ------------------------------ NAVIGATION TABS ------------------------------ */
+
+.navbar {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  flex-wrap: wrap;
+}
+
+.navbar button {
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 10px 20px;
+
+  background-color: var(--white);
+  color: var(--ink);
+
+  font-family: 'Jersey 15', sans-serif;
+  font-size: 1.2em;
+
+  cursor: pointer;
+}
+
+.navbar button:hover {
+  background-color: var(--dark-pink);
+  color: var(--white);
+}
+
+/* ------------------------- */
+
+.tab-page-borders {
+  width: 100%;
+  max-width: 1500px;
+  background-color: var(--pink);
+  height: auto;
+  justify-self: center;
+  text-align: center;
+}
+
+.tab {
+  display: none;
+  width: 100%;
+  max-width: 1300px;
+  justify-self: center;
+  text-align: center;
+  padding: 1.5em 6em;
+  background-color: var(--white);
+  color: var(--brown);
+}
+
+.tab.active {
+  display: block;
+}
+
+.page-box {
+  /* background-color: var(--light-pink); */
+  text-align: center;
+  padding: 20px;
+  border: 0.3em dotted var(--pink);
+  border-radius: 10px;
+  max-width: 1000px;
+  margin: 20px auto;
+}
+
+.players-box {
+  /* background-color: var(--light-pink); */
+  color: var(--slate);
+  text-align: center;
+  padding: 5px;
+  border: 0.3em dotted var(--slate);
+  border-radius: 5px;
+  max-width: 100px;
+  margin: 10px auto;
+}
+
+/* --------------------------- GAME SELECTION BUTTONS --------------------------- */
+
+/* letter button selections */
+#letter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: auto;
+  justify-content: center;
+  ;
+}
+
+.letter-button {
+  width: 25px;
+  height: 25px;
+
+  border: 2px solid #333;
+  border-radius: 8px;
+
+  background-color: var(--white);
+  color: var(--ink);
+
+  font-family: 'Jersey 15', sans-serif;
+  font-size: 1em;
+
+  cursor: pointer;
+}
+
+.letter-button:hover {
+  background-color: #eee;
+}
+
+.letter-button.selected {
+  background-color: #333;
+  color: white;
+}
+
+
+/* --------------------------- GENERAL USE --------------------------- */
+/* classic button */
+
+#classic-button {
+  width: auto;
+  height: auto;
+
+  border: 2px solid #333;
+  border-radius: 8px;
+
+  background-color: var(--white);
+  color: var(--ink);
+
+  font-family: 'Jersey 15', sans-serif;
+  font-size: 1em;
+
+  cursor: pointer;
+}
+
+#classic-button:hover {
+  border-color: var(--white);
+  background-color: var(--dark-pink);
+  color: var(--white);
+}
+
+
+/* ------------------------------ INPUT BOXES ------------------------------ */
+
+/* styling the box containing the submit form & basic elements */
+.border {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  background-image: url("media/green-collage.png");
+  padding: 35px;
+  border-radius: 8px;
+}
+
+.box {
+  width: 100%;
+  max-width: 750px;
+  margin: 0 auto;
+  background-color: var(--light-yellow);
+  padding: 35px;
+  border-radius: 15px;
+  border: 5px double var(--green);
+}
+
+/* styling the elements in the form */
+.label {
+  font-family: 'Georgia', serif;
+  font-size: 1.3em;
+  color: var(--brown);
+  background-color: var(--purple);
+  overflow-wrap: break-word;
+}
+
+.box input,
+.box textarea,
+.box select {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 10px 0 20px 0;
+  border-radius: 8px;
+  border: 2px solid var(--green);
+  background-color: var(--white);
+  box-sizing: border-box;
+}
+
+/* send button */
+.box button {
+  background-color: var(--green);
+  color: var(--white);
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  cursor: pointer;
+}
+
+.box button:hover {
+  background-color: var(--pink);
+
+}
