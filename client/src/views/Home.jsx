@@ -147,27 +147,25 @@ export default function Home({ onRoomJoined }) {
     return (
         <main>
             <Header />
-            <div>
-                <br/>
+            <div className='header-gap'></div>
+            <div className='home-container'>
                 <ClickButton
                     label={'Create game'}
                     type={'button'}
                     onClick={() => setCreateGame(true)}
-                    className={''}
+                    className={'home-item button create'}
                 />
-                <br/>
                 <ClickButton
                     label={'Join game'}
                     type={'button'}
                     onClick={() => setJoinGame(true)}
-                    className={''}
+                    className={'home-item button join'}
                 />
-                <br/>
                 <ClickButton
                     label={'Instructions'}
                     type={'button'}
                     onClick={() => setShowInstructions(true)}
-                    className={''}
+                    className={'home-item button instructions'}
                 />
             </div>
         </main> 

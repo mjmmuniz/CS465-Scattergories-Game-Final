@@ -1,0 +1,37 @@
+.home-item {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--off-white);
+    width: 12rem;
+}
+
+.join {
+    grid-area: join;
+    background-color: var(--navy);
+}
+
+.create {
+    grid-area: create;
+    background-color: var(--purple);
+}
+
+.instructions {
+    grid-area: instructions;
+    background-color: var(--green);
+}
+.home-container {
+    display: grid;
+    grid-template-columns: 1fr, 1fr;
+    column-gap: 50px;
+    row-gap: 30px;
+    padding-top: 200px;
+    padding-bottom: 200px;
+    margin-left: 50px;
+    margin-right: 50px;
+    justify-items: center;
+    align-content: space-around;
+    justify-content: center;
+    grid-template-areas: 
+        "join create"
+        "instructions instructions";
+}

@@ -8,6 +8,7 @@ import Home from './views/Home';
 import Lobby from './views/Lobby';
 import ClickButton from './components/ClickButton';
 import './styles/styles.css';
+import './styles/home.css';
 
 export default function App() {
   const [view, setView] = useState('home'); // home, lobby, gameplay, voting, results
