@@ -1,6 +1,7 @@
 // home screen to create a game, join a game, and see instructions
 
 import { useEffect, useState } from 'react';
+import Header from '../components/Header';
 import ClickButton from '../components/ClickButton';
 import SubmitButton from '../components/SubmitButton';
 import { socket } from '../Socket';
@@ -145,6 +146,7 @@ export default function Home({ onRoomJoined }) {
 
     return (
         <main>
+            <Header />
             <div>
                 <br/>
                 <ClickButton
