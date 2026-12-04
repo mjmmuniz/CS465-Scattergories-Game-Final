@@ -6,6 +6,9 @@ import ClickButton from '../components/ClickButton';
 import SubmitButton from '../components/SubmitButton';
 import { socket } from '../Socket';
 
+import { IoIosArrowBack } from 'react-icons/io';
+import BackButton from '../components/BackButton';
+
 export default function Home({ onRoomJoined }) {
     const [createGame, setCreateGame] = useState(false);
     const [joinGame, setJoinGame] = useState(false);
@@ -71,30 +74,32 @@ export default function Home({ onRoomJoined }) {
 
     if (createGame) {
         return (
-            <div>
-               <form onSubmit={handleCreate}>
+            <div className='create-container'>
+                <Header />
+                <BackButton
+                    label={'< back'}
+                    onClick={() => {
+                        setErrorMessage('');
+                        setCreateGame(false)
+                    }}
+                    className={'back-btn'}
+                />
+               <form onSubmit={handleCreate} className='create-prompt'>
                     <input
                         type='text'
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
                         placeholder="enter username"
                         maxLength={20}
+                        className='input-username'
                         required
                     />
+                    <br />
                     <SubmitButton
-                        label={'Create lobby'}
-                        className='' 
+                        label={'create lobby'}
+                        className='button create-lobby' 
                     />
                 </form> 
-                <ClickButton
-                    label={'Back'}
-                    type={'reset'}
-                    onClick={() => {
-                        setErrorMessage('');
-                        setCreateGame(false)
-                    }}
-                    className={''}
-                />
                 {errorMessage && <p role='alert'>{errorMessage}</p>}
             </div>
         );
@@ -102,7 +107,7 @@ export default function Home({ onRoomJoined }) {
 
     if (joinGame) {
         return (
-            <div>
+            <div className=''>
                <form onSubmit={handleJoin}>
                     <input
                         type='text'
@@ -150,19 +155,19 @@ export default function Home({ onRoomJoined }) {
             {/*<div className='header-gap'></div>*/}
             <div className='home-container'>
                 <ClickButton
-                    label={'Create game'}
+                    label='create game'
                     type={'button'}
                     onClick={() => setCreateGame(true)}
                     className={'home-item button create'}
                 />
                 <ClickButton
-                    label={'Join game'}
+                    label={'join game'}
                     type={'button'}
                     onClick={() => setJoinGame(true)}
                     className={'home-item button join'}
                 />
                 <ClickButton
-                    label={'Instructions'}
+                    label={'instructions'}
                     type={'button'}
                     onClick={() => setShowInstructions(true)}
                     className={'home-item button instructions'}

@@ -2,11 +2,12 @@
 
 /* applicable to all buttons in home grid */
 .home-item {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-size: 1.2rem;
     color: var(--off-white);
     width: 12rem;
     place-self: center;
+    border: 1px solid;
 }
 
 /* join button */
@@ -38,3 +39,62 @@
         "join create"
         "instructions instructions";
 }
+
+.back-btn {
+    grid-area: back-btn;
+    background-color: var(--off-white);
+    color: var(--almost-black);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    text-decoration: underline;
+    border: none;
+    line-height: 2;
+    width: 6rem;
+}
+
+.create-prompt {
+    grid-area: create-prompt;
+    place-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-username {
+    box-sizing: border-box;
+    background-color: var(--off-white);
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    border-radius: 10px;
+    border-style: solid;
+    border-color: var(--almost-black);
+    padding: 0.75em 1.5em;
+    text-align: center;
+}
+
+.create-lobby {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    background-color: var(--red);
+    color: var(--off-white);
+    width: 12rem;
+    place-self: center;
+    border: 1px solid;
+    max-width: 10rem;
+}
+
+.create-container {
+    display: grid;
+    box-sizing: border-box;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    height: 100dvh;
+    place-content: center;
+    grid-template-areas:
+        'header'
+        'back-btn'
+        'create-prompt';
+}
+
+
