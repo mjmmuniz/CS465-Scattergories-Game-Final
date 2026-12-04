@@ -1,36 +1,39 @@
+/* --- HOME VIEW STYLES --- */
+
+/* applicable to all buttons in home grid */
 .home-item {
     font-family: var(--font-serif);
     font-size: 1.2rem;
     color: var(--off-white);
     width: 12rem;
+    place-self: center;
 }
 
+/* join button */
 .join {
     grid-area: join;
     background-color: var(--navy);
 }
 
+/* create button */
 .create {
     grid-area: create;
     background-color: var(--purple);
 }
 
+/* instructions button */
 .instructions {
     grid-area: instructions;
     background-color: var(--green);
 }
+
+/* home grid container */
 .home-container {
     display: grid;
-    grid-template-columns: 1fr, 1fr;
-    column-gap: 50px;
-    row-gap: 30px;
-    padding-top: 200px;
-    padding-bottom: 200px;
-    margin-left: 50px;
-    margin-right: 50px;
-    justify-items: center;
-    align-content: space-around;
-    justify-content: center;
+    column-gap: 20px;
+    row-gap: 20px;
+    height: 100dvh;
+    place-content: center;
     grid-template-areas: 
         "join create"
         "instructions instructions";

@@ -147,7 +147,7 @@ export default function Home({ onRoomJoined }) {
     return (
         <main>
             <Header />
-            <div className='header-gap'></div>
+            {/*<div className='header-gap'></div>*/}
             <div className='home-container'>
                 <ClickButton
                     label={'Create game'}

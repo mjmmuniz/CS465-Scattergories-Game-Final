@@ -1,5 +1,6 @@
-/* styling for header */
+/* --- HEADER STYLES --- */
 
+/* header banner */
 header {
     background-color: var(--red);
     top: 0;
@@ -14,6 +15,7 @@ header {
 
 }
 
+/* header content */
 .header-text {
     font-family: var(--font-sans);
     font-weight: 400;
