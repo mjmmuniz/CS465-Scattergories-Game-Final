@@ -13,28 +13,28 @@ export const round = {
       id: 1,
       name: "A fruit",
       answers: [
-        { playerId: "pp1", words: ["banana", "blueberry"] },
-        { playerId: "pp2", words: ["banana", "breadfruit"] },
-        { playerId: "pp3", words: ["blackberry", ""] },
-        { playerId: "pp4", words: ["blood orange", "blueberry"] },
+        { playerId: "pp1", words: ["banana"] },
+        { playerId: "pp2", words: ["banana"] },
+        { playerId: "pp3", words: ["bb"] },
+        { playerId: "pp4", words: ["blood orange"] },
       ],
     },
     {
       id: 2,
       name: "A city",
       answers: [
-        { playerId: "pp1", words: ["boston", "berlin"] },
-        { playerId: "pp2", words: ["bali", "bogota"] },
-        { playerId: "pp3", words: ["", "baecelona"] },
-        { playerId: "pp4", words: ["budapest", "bangkok"] },
+        { playerId: "pp1", words: ["boston"] },
+        { playerId: "pp2", words: ["bali"] },
+        { playerId: "pp3", words: ["baecelona"] },
+        { playerId: "pp4", words: ["budapest"] },
       ],
     },
   ],
 };
 
-export const score = [
-  {playerId: 'pp1', username: 'maria', points: 14},
-  {playerId: 'pp2', username: 'brie', points: 21},
-  {playerId: 'pp3', username: 'van', points: 6},
-  {playerId: 'pp4', username: 'ellie', points: 2},
+export const scores = [
+  { playerId: "pp1", username: "maria", points: 14 },
+  { playerId: "pp2", username: "brie", points: 21 },
+  { playerId: "pp3", username: "van", points: 6 },
+  { playerId: "pp4", username: "ellie", points: 2 },
 ];

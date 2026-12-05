@@ -6,7 +6,7 @@ import { round } from "../mock/votingdata";
 import "../styles/voting.css";
 import { useState } from "react";
 
-export default function Voting() {
+export default function Voting({ onFinish }) {
   
   const [categoryIndex, setCategoryIndex] = useState(0);
   const category = round.categories[categoryIndex];
@@ -14,7 +14,7 @@ export default function Voting() {
 
   const handleSubmit = () => {
     if (isLast) {
-      //results
+      onFinish();
       return;
     }
     setCategoryIndex(categoryIndex + 1);

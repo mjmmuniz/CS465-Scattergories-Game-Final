@@ -6,11 +6,13 @@ import './styles/App.css';
 import { socket } from './Socket';
 import Home from './views/Home';
 import Lobby from './views/Lobby';
+import Voting from './pages/voting';
+import Results from './pages/results';
 import ClickButton from './components/ClickButton';
 import './styles/styles.css';
 
 export default function App() {
-  const [view, setView] = useState('home'); // home, lobby, gameplay, voting, results
+  const [view, setView] = useState('voting'); // home, lobby, gameplay, voting, results
   const [room, setRoom] = useState(null);
   const [roomCode, setRoomCode] = useState(null);
   const [roomError, setRoomError] = useState(null);
@@ -71,6 +73,12 @@ export default function App() {
         <h1>Gameplay</h1>
       </div>
     );
+  }
+  if (view === "voting"){
+    currView = <Voting onFinish={() => setView('results')} />;
+  }
+  if (view === 'results'){
+    currView = <Results room={room} currSocketId={socket.id} />;
   }
   // passing handleRoomJoined function as a prop to Home
   return (
