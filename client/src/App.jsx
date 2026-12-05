@@ -8,6 +8,8 @@ import Home from './views/Home';
 import Lobby from './views/Lobby';
 import ClickButton from './components/ClickButton';
 import './styles/styles.css';
+//import { getRandomCategories } from '../database/roundtest.mjs';
+import { getRandomCategories } from '../database/categories.mjs';
 
 export default function App() {
   const [view, setView] = useState('home'); // home, lobby, gameplay, voting, results
@@ -46,6 +48,22 @@ export default function App() {
     };
   }, []);
 
+  // getting categories from the database
+  const [randomCategories, setRandomCategories] = useState([]);
+  useEffect(() => {
+      if (view !== 'gameplay' || !room) return;
+
+      async function loadCategories() {
+          try {
+              const categories = await getRandomCategories();
+              setRandomCategories(categories);
+          } catch (error) {
+              console.error('There was an error loading the categories. ', error);
+          }
+      }
+      loadCategories();
+  }, [view, room]);
+
   // joining a room and switching to lobby
   const handleRoomJoined = ({ roomCode: joinedCode, room: initialRoom }) => {
     setRoomCode(joinedCode);
@@ -69,6 +87,20 @@ export default function App() {
     currView = (
       <div>
         <h1>Gameplay</h1>
+	    <h2>Categories</h2>
+	    /*
+	    { randomCategories.map(({ theme, item }) => (
+		    <p key={theme}> {theme}: {item} </p>
+	    ))}
+	    */
+	    {randomCategories.length > 0 ? (
+	      randomCategories.map((category, index) => (
+		<p key={index}>
+		  {category.theme}: {category.item}
+		</p>
+	      ))
+	      ) : ( <p>No categories loaded yet.</p> )
+	    }
       </div>
     );
   }
