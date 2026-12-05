@@ -1,43 +1,57 @@
 /* --- HOME VIEW STYLES --- */
 
 /* applicable to all buttons in home grid */
+.instructions-link {
+    grid-area: instructions-link;
+    background-color: var(--off-white);
+    color: var(--almost-black);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    text-decoration: underline;
+    border: none;
+    line-height: 2;
+    width: 8rem;
+}
 .home-item {
     font-family: var(--font-sans);
-    font-size: 1.2rem;
-    color: var(--off-white);
-    width: 12rem;
+    font-size: 3rem;
+    background-color: var(--off-white);
+    color: var(--almost-black);
+    width: 29rem;
     place-self: center;
-    border: 1px solid;
+    border: none;
+    padding: 0;
 }
-
+.home-item:hover {
+    text-decoration: underline;
+}
 /* join button */
-.join {
-    grid-area: join;
-    background-color: var(--navy);
+.game-options{
+    grid-area: game-options;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--off-white);
+    place-self: center;
+    align-self: start;
+    padding: 0;
+    gap: 5px;
+    margin-top: 5rem;
 }
 
-/* create button */
-.create {
-    grid-area: create;
-    background-color: var(--purple);
-}
-
-/* instructions button */
-.instructions {
-    grid-area: instructions;
-    background-color: var(--green);
-}
 
 /* home grid container */
 .home-container {
     display: grid;
-    column-gap: 20px;
-    row-gap: 20px;
-    height: 100dvh;
+    box-sizing: border-box;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    min-height: 100dvh;
     place-content: center;
+    overflow-y: auto; 
     grid-template-areas: 
-        "join create"
-        "instructions instructions";
+        'instructions-link'
+        'header'
+        'game-options';
 }
 
 .back-btn {
@@ -52,6 +66,19 @@
     width: 6rem;
 }
 
+.instructions-link {
+    grid-area: instructions-link;
+    background-color: var(--off-white);
+    color: var(--almost-black);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    text-decoration: underline;
+    border: none;
+    line-height: 2;
+    width: 8rem;
+}
+
+/* create */
 .create-prompt {
     grid-area: create-prompt;
     place-self: center;
@@ -59,6 +86,8 @@
     flex-direction: column;
     align-items: center;
     gap: 10px;
+    height: min(445px, 80%);
+    align-content: start;
 }
 
 .input-username {
@@ -78,7 +107,6 @@
     font-size: 1rem;
     background-color: var(--red);
     color: var(--off-white);
-    width: 12rem;
     place-self: center;
     border: 1px solid;
     max-width: 10rem;
@@ -89,12 +117,48 @@
     box-sizing: border-box;
     grid-template-columns: 1fr;
     grid-template-rows: auto auto 1fr;
-    height: 100dvh;
+    min-height: 100dvh;
     place-content: center;
+    overflow-y: auto;
     grid-template-areas:
-        'header'
         'back-btn'
+        'header'
         'create-prompt';
 }
 
 
+/* join */
+.join-prompt {
+    grid-area: join-prompt;
+    place-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    height: min(445px, 80%);
+    align-content: start;
+}
+
+.join-game {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    background-color: var(--red);
+    color: var(--off-white);
+    place-self: center;
+    border: 1px solid;
+    max-width: 10rem;
+}
+
+.join-container {
+    display: grid;
+    box-sizing: border-box;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    min-height: 100dvh;
+    place-content: center;
+    overflow-y: auto;
+    grid-template-areas:
+        'back-btn'
+        'header'
+        'join-prompt';
+}

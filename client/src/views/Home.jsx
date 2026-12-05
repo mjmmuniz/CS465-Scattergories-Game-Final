@@ -75,16 +75,16 @@ export default function Home({ onRoomJoined }) {
     if (createGame) {
         return (
             <div className='create-container'>
-                <Header />
                 <BackButton
-                    label={'< back'}
+                    label={'< Back'}
                     onClick={() => {
                         setErrorMessage('');
                         setCreateGame(false)
                     }}
                     className={'back-btn'}
                 />
-               <form onSubmit={handleCreate} className='create-prompt'>
+                <Header />
+                <form onSubmit={handleCreate} className='create-prompt'>
                     <input
                         type='text'
                         value={username}
@@ -107,14 +107,24 @@ export default function Home({ onRoomJoined }) {
 
     if (joinGame) {
         return (
-            <div className=''>
-               <form onSubmit={handleJoin}>
+            <div className='join-container'>
+                <Header />
+                <BackButton
+                    label={'< Back'}
+                    onClick={() => {
+                        setErrorMessage('');
+                        setJoinGame(false)
+                    }}
+                    className={'back-btn'}
+                />
+               <form onSubmit={handleJoin} className='join-prompt'>
                     <input
                         type='text'
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
                         placeholder="enter username"
                         maxLength={20}
+                        className='input-username'
                         required
                     />
                     <input
@@ -124,21 +134,13 @@ export default function Home({ onRoomJoined }) {
                         placeholder="enter room code"
                         minLength={4} 
                         maxLength={4}
+                        className='input-username'
                         required
                     />
                     <SubmitButton
                         label={'Join lobby'}
-                        className='' 
+                        className='button join-game' 
                     />
-                    <ClickButton
-                    label={'Back'}
-                    type={'reset'}
-                    onClick={() => {
-                        setErrorMessage('');
-                        setJoinGame(false)
-                    }}
-                    className={''}
-                />
                 {errorMessage && <p role='alert'>{errorMessage}</p>}
                 </form> 
             </div>
@@ -151,27 +153,30 @@ export default function Home({ onRoomJoined }) {
 
     return (
         <main>
-            <Header />
-            {/*<div className='header-gap'></div>*/}
             <div className='home-container'>
+                <BackButton
+                    label={'Instructions'}
+                    onClick={() => {
+                        setErrorMessage('');
+                        setShowInstructions(true);
+                    }}
+                    className={'instructions-link'}
+                /> 
+                <Header />
+                <div className='game-options'>
                 <ClickButton
-                    label='create game'
+                    label='Create game'
                     type={'button'}
                     onClick={() => setCreateGame(true)}
-                    className={'home-item button create'}
+                    className={'home-item button'}
                 />
                 <ClickButton
-                    label={'join game'}
+                    label={'Join game'}
                     type={'button'}
                     onClick={() => setJoinGame(true)}
-                    className={'home-item button join'}
+                    className={'home-item button'}
                 />
-                <ClickButton
-                    label={'instructions'}
-                    type={'button'}
-                    onClick={() => setShowInstructions(true)}
-                    className={'home-item button instructions'}
-                />
+                </div>
             </div>
         </main> 
     );
