@@ -2,12 +2,13 @@
 // listens for updates over the socket and passes the state to the views
 
 import { useState, useEffect } from 'react';
-import './styles/App.css';
 import { socket } from './Socket';
 import Home from './views/Home';
 import Lobby from './views/Lobby';
 import ClickButton from './components/ClickButton';
 import './styles/styles.css';
+import './styles/header.css';
+import './styles/home.css';
 
 export default function App() {
   const [view, setView] = useState('home'); // home, lobby, gameplay, voting, results

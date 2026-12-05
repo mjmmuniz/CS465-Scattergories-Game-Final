@@ -3,6 +3,7 @@
 import { socket } from '../Socket';
 import AlphabetDie from '../components/AlphabetDie';
 import ClickButton from '../components/ClickButton';
+import Header from '../components/Header';
 
 export default function Lobby({ room, roomCode, currSocketId }) {
     const currPlayer = room.players.find((p) => p.id === currSocketId);
@@ -30,6 +31,7 @@ export default function Lobby({ room, roomCode, currSocketId }) {
 
     return (
         <section>
+            <Header />
             <h1>Room {roomCode}</h1>
             <h2><AlphabetDie letter={room.letter} /></h2>
             {isHost && (
