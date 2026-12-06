@@ -1,20 +1,43 @@
-//allows the players to vote on the answer in that specific category. 
-// base case is that if there is no vote then it displayes that 
+//allows the players to vote on the answer in that specific category.
+// base case is that if there is no vote then it displayes that
 // but if there is one it changes it to either valid or invalid.
 import VoteCard from "../components/votecard";
 import { round } from "../mock/votingdata";
 import "../styles/voting.css";
+import calculateScores from "../utils/scoring";
 import { useState } from "react";
 
 export default function Voting({ onFinish }) {
-  
   const [categoryIndex, setCategoryIndex] = useState(0);
   const category = round.categories[categoryIndex];
   const isLast = categoryIndex === round.categories.length - 1;
 
+  const [allVotes, setAllVotes] = useState({});
+
+  const getVotes = (playerId) => {
+    const categoryVotes = allVotes[category.id];
+    if (!categoryVotes || !categoryVotes[playerId]) {
+      return {};
+    }
+    return categoryVotes[playerId];
+  };
+
+  //saing the vote
+  const handleVote = (playerId, index, choice) => {
+    const categoryVotes = allVotes[category.id] || {};
+    setAllVotes({
+      ...allVotes,
+      [category.id]: {
+        ...categoryVotes,
+        [playerId]: { ...getVotes(playerId), [index]: choice },
+      },
+    });
+  };
+
   const handleSubmit = () => {
     if (isLast) {
-      onFinish();
+      const points = calculateScores(round.categories, allVotes, round.players);
+      onFinish(points);
       return;
     }
     setCategoryIndex(categoryIndex + 1);
@@ -49,9 +72,15 @@ export default function Voting({ onFinish }) {
         {category.name}
       </h2>
 
-      {otherAnswers.map((answer) =>
-        <VoteCard key={`${category.id}-${answer.playerId}`} username={getUserName(answer.playerId)} words={answer.words}/>
-      )}
+      {otherAnswers.map((answer) => (
+        <VoteCard
+          key={`${category.id}-${answer.playerId}`}
+          username={getUserName(answer.playerId)}
+          words={answer.words}
+          votes={getVotes(answer.playerId)}
+          onVote={(index, choice) => handleVote(answer.playerId, index, choice)}
+        />
+      ))}
 
       <button type="button" className="submit-button" onClick={handleSubmit}>
         {isLast ? "see results" : "Submit votes"}
