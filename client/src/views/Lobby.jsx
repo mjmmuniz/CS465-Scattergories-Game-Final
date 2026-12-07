@@ -21,55 +21,65 @@ export default function Lobby({ room, roomCode, currSocketId }) {
     }
 
     const handleStart = () => {
-        //const allReady = room.players.length > 1 && room.players.every((player) => Boolean(player.isReady));
-        //console.log('handling start', allReady);
-        //if (!isHost || !allReady) return;
         if (!isHost) return; 
-        console.log('didnt fail');
         socket.emit('start_game', { roomCode });
     }
 
     return (
-        <section>
-            <Header />
-            <h1>Room {roomCode}</h1>
-            <h2><AlphabetDie letter={room.letter} /></h2>
-            {isHost && (
-                <ClickButton
-                    label={'Re-roll'}
-                    type={'button'}
-                    onClick={handleGetLetter}
-                    className={''}
-                />
-            )}
-            <h3>Active Players</h3>
-            <ul>
-                {room.players.map((player) => (
-                    <li key={player.id}>
-                        {player.username}{' '}
-                        {player.isHost && <strong>(Host)</strong>}{' '}
-                        <span>{player.isReady ? '- Ready' : '- Not ready'}</span>
-                    </li>
-                ))}
-            </ul>
+        <main>
+            <div className='lobby-container'>
+                <div className='top-btn-gap'></div>
+                <Header />
+                <div className='player-list'>
+                    <span className='player-list-title'>Players</span>
+                    <ul className='player-list-players'>
+                        {room.players.map((player) => (
+                            <li key={player.id}>
+                                <strong>{player.username}</strong>{' '}
+                                {player.isHost && <strong>(host)</strong>}{' '}
+                                <span>{player.isReady ? 'is ready' : 'is not ready'}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+                
+                <div className='letter-dice'>
+                    <span><AlphabetDie letter={room.letter} /></span>
+                    {isHost && (
+                        <ClickButton
+                            label={'Re-roll'}
+                            type={'button'}
+                            onClick={handleGetLetter}
+                            className={''}
+                        />
+                    )}
+                </div>
+                
+                <div className='start-btn'>
+                    {!isHost && !isReady && (
+                        <ClickButton
+                            label={'Ready'}
+                            type={'button'}
+                            onClick={handleReady}
+                            className={'button lobby-start-btn'}
+                        />
+                    )}
 
-            {!isHost && !isReady && (
-                <ClickButton
-                    label={'Ready'}
-                    type={'button'}
-                    onClick={handleReady}
-                    className={''}
-                />
-            )}
+                    {isHost && (
+                        <ClickButton
+                            label={'Start game'}
+                            type={'button'}
+                            onClick={handleStart}
+                            className={'button lobby-start-btn'}
+                        /> 
+                    )}
+                </div>
+                
+                <div className='game-code'>
+                    <span> Game code: {roomCode}</span>
+                </div>
 
-            {isHost && (
-                <ClickButton
-                    label={'Start game'}
-                    type={'button'}
-                    onClick={handleStart}
-                    className={''}
-                /> 
-            )}
-        </section>
+            </div>
+        </main>
     );
 }

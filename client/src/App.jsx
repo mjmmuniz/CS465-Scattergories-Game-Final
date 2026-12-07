@@ -9,6 +9,7 @@ import ClickButton from './components/ClickButton';
 import './styles/styles.css';
 import './styles/header.css';
 import './styles/home.css';
+import './styles/lobby.css';
 
 export default function App() {
   const [view, setView] = useState('home'); // home, lobby, gameplay, voting, results

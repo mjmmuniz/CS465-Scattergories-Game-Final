@@ -25,6 +25,7 @@
 .home-item:hover {
     text-decoration: underline;
 }
+
 /* join button */
 .game-options{
     grid-area: game-options;
@@ -66,17 +67,7 @@
     width: 6rem;
 }
 
-.instructions-link {
-    grid-area: instructions-link;
-    background-color: var(--off-white);
-    color: var(--almost-black);
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
-    text-decoration: underline;
-    border: none;
-    line-height: 2;
-    width: 8rem;
-}
+
 
 /* create */
 .create-prompt {
@@ -93,7 +84,7 @@
 .input-username {
     box-sizing: border-box;
     background-color: var(--off-white);
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-size: 1rem;
     border-radius: 10px;
     border-style: solid;
