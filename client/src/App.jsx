@@ -1,10 +1,10 @@
 // coordinates and tracks current state
 // listens for updates over the socket and passes the state to the views
-
 import { useState, useEffect } from 'react';
 import { socket } from './Socket';
 import Home from './views/Home';
 import Lobby from './views/Lobby';
+import Gameplay from './views/Gameplay';
 import ClickButton from './components/ClickButton';
 import './styles/styles.css';
 import './styles/header.css';
@@ -72,6 +72,22 @@ export default function App() {
 // showing categories for gameplay 
   if (view === 'gameplay' && room) {
     currView = (
+       <Gameplay
+	 room={room}
+       />
+    );
+  }
+
+// connecting the voting screen
+	/*
+  if (view === 'voting' && room) {
+	  currView = <Voting room={room} />;
+  }
+  */
+
+
+  /*
+    currView = (
       <div>
         <h1>Gameplay</h1>
         <h2>Categories</h2>
@@ -86,6 +102,7 @@ export default function App() {
       </div>
     );
   }
+    */
   // passing handleRoomJoined function as a prop to Home
   return (
     <div>

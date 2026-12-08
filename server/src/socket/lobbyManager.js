@@ -109,4 +109,19 @@ module.exports = function manageLobby(io, socket) {
 		socket.emit('room_error', { message: 'An error has occured :(' });
 	}
     }); 
+
+    socket.on('submit_answers', ({ roomCode, answers } = {}) => {
+	const result = roomManager.submitAnswers(
+		roomCode,
+		socket.id,
+		answers
+	);
+	
+	if (result.error) {
+		socket.emit('room_error', { message: result.error });
+		return;
+	}
+	
+	io.to(result.room.code).emit('room_updated', result.room);
+    });
 };

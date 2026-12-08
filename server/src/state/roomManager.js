@@ -53,7 +53,9 @@ class roomManager {
                     username,
                     isHost: true,
                     isReady: false,
-                    score: 0
+                    score: 0,
+		    answers: {},
+	            hasSubmitted: false
                 }
             ],
         }
@@ -86,7 +88,9 @@ class roomManager {
             username: username,
             isHost: socketId === room.hostId,
             isReady: false,
-            score: 0 
+            score: 0,
+	    answers: {},
+	    hasSubmitted: false
         };
 
         console.log("room joined:", code);
@@ -201,6 +205,32 @@ class roomManager {
         console.log('entering gameplay');
         return { room };
     }
+
+    // makes sure the answers are saved for review
+    submitAnswers(code, socketId, answers) {
+        const room = this.joinRoom(code);
+        if (!room) {
+            return { error : 'room not found' };
+        }
+	if (room.phase !== 'gameplay') {
+	    return { error: 'game is not in the gameplay view' };
+	}
+	
+	const player = room.players.find((p) => p.id === socketId);
+	if (!player) {
+		return { error: 'player is not in the room' };
+	}
+
+	player.answers = answers;
+	player.hasSubmitted = true;
+
+	const everyoneSubmitted = room.players.every((p) => p.hasSubmitted);
+	if (everyoneSubmitted) {
+		room.phase = 'voting';
+	}
+	return { room };
+    }
+	
 }
 
 module.exports = new roomManager();
