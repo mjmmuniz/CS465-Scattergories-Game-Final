@@ -6,7 +6,7 @@ async function testCategories() {
     try {
         const categories = await getRandomCategories();
 
-        console.log('Found categories:', categories);
+        console.log("Found categories: ", categories);
 
         if (!Array.isArray(categories)) {
             throw new Error('ERROR: There should be an array of categories.');

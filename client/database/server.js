@@ -1,10 +1,21 @@
+/*
+import cors from 'cors';
 const express = require("express");
 const connectToDatabase = require("./database");
+*/
+const cors = require('cors')
+const express = require('express');
+const connectToDatabase = require('./database');
+const path = require('path');
 
-require("dotenv").config({ path: require("path").resolve(__dirname, "../.env"), quiet: true });
+//require("dotenv").config({ path: require("path").resolve(__dirname, "../.env"), quiet: true });
+require('dotenv').config({ path: path.resolve(__dirname, '../.env'), quiet: true });
 
 const app = express();
 
+app.use(cors({
+	origin: 'http://localhost:5173'
+}));
 app.use(express.json());
 
 let database;
@@ -34,11 +45,15 @@ app.get("/categories", async (req, res) => {
 });
 
 async function startServer() {
-    database = await connectToDatabase();
+    try {
+        database = await connectToDatabase();
 
-    app.listen(3000, () => {
-        console.log("Server running on port 3000");
-    });
+        app.listen(3000, () => {
+            console.log("Server running on port 3000");
+        });
+    } catch (error) {
+	    console.error("The server could not be started.");
+    }
 }
 
 startServer();

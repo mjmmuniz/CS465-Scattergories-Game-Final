@@ -8,10 +8,10 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "database": "cd database/ && npm start",
     "server": "cd ../server && npm start",
     "client": "npm run dev",
-    "database": "cd database/ && npm start",
-    "all": "concurrently \"npm run server\" \"npm run client\" \"npm run database\""
+    "all": "concurrently \"npm run database\" \"npm run server\" \"npm run client\""
   },
   "dependencies": {
     "react": "^19.3.1",
