@@ -4,6 +4,42 @@
 
 const roomManager = require('../state/roomManager');
 
+async function getRoomRandomCategories() {
+	const response = await fetch('http://localhost:3000/categories');
+
+	if (!response.ok) {
+		throw new Error('Could not fetch categories.');
+	}
+
+	const documents = await response.json();
+	const themes = documents[0];
+
+	if (!themes || typeof themes !== 'object') {
+		throw new Error('The category data could not be found.');
+	}
+
+	const randomCategories = [];
+	
+	for (const theme in themes) {
+		if (theme === '_id')
+			continue;
+		
+		const items = themes[theme];
+
+		if (Array.isArray(items) && items.length > 0) {
+			const randomItem = items[Math.floor(Math.random() * items.length)];
+
+			randomCategories.push({theme, item: randomItem});
+		}
+	}
+
+	if (randomCategories.length === 0) {
+		throw new Error('There were no usable categories found. :(');
+	}
+
+	return randomCategories;
+}
+
 module.exports = function manageLobby(io, socket) {
     socket.on('create_room', ({ username } = {}) => {
         const room = roomManager.createRoom(socket.id, username);
@@ -55,16 +91,23 @@ module.exports = function manageLobby(io, socket) {
         io.to(result.room.code).emit('room_updated', result.room);
     });
 
-    socket.on('start_game', ({ roomCode } = {}) => {
-        const result = roomManager.startGame(roomCode, socket.id);
+    socket.on('start_game', async ({ roomCode } = {}) => {
+	try {
+		const randomCategories = await getRoomRandomCategories();
+		const result = roomManager.startGame(roomCode, socket.id);
 
-        if (result.error) {
-            socket.emit('room_error', { message: result.error });
-            return;
-        }
+		if (result.error) {
+		    socket.emit('room_error', { message: result.error });
+		    return;
+		}
 
-        io.to(result.room.code).emit('room_updated', result.room);
-    });
+		result.room.categories = randomCategories;
 
-    
+		io.to(result.room.code).emit('room_updated', result.room);
+	} catch (error) {
+		console.error('The game could not be started, sorry! ERROR: ', error);
+
+		socket.emit('room_error', { message: 'An error has occured :(' });
+	}
+    }); 
 };

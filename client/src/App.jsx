@@ -8,7 +8,7 @@ import Home from './views/Home';
 import Lobby from './views/Lobby';
 import ClickButton from './components/ClickButton';
 import './styles/styles.css';
-
+//import { getRandomCategories } from '../database/categories.mjs';
 export default function App() {
   const [view, setView] = useState('home'); // home, lobby, gameplay, voting, results
   const [room, setRoom] = useState(null);
@@ -65,13 +65,25 @@ export default function App() {
     );
   }
 
-  if (view == 'gameplay' && room) {
+  
+// showing categories for gameplay 
+  if (view === 'gameplay' && room) {
     currView = (
       <div>
         <h1>Gameplay</h1>
+        <h2>Categories</h2>
+
+	{!room.categories || room.categories.length === 0 ? (
+		<p>Sorry, the categories could not be loaded... try loading a new room!</p>
+	) : (
+		room.categories.map(({ theme, item }) => (
+			<p key={theme}> {item} </p>
+		))
+	)}
       </div>
     );
   }
+
   // passing handleRoomJoined function as a prop to Home
   return (
     <div>
