@@ -1,5 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap');
 
+/* --- GENERAL STYLES --- */
+
+/* global variables */
 :root {
     --font-sans: 'Noto Sans', Arial, sans-serif;
     --font-serif: 'Noto Serif', Georgia, serif;
@@ -13,9 +16,31 @@
     --yellow: #FFED9E;
 
 }
- 
-h1 {
-    font-family: var(--font-sans);
+
+body {
+    background-color: var(--off-white);
+    margin: 0;
 }
 
+/* placeholder for header */
+.header-gap {
+    box-sizing: border-box;
+    margin-top: -8px;
+    margin-left: -8px;
+    width: 100vw;
+    height: 60px;
+    background-color: var(--red);
+}
+
+/* global button */
+button {
+    box-sizing: border-box;
+    border-radius: 999px;
+    padding: 0.75em 1.5em
+}
+
+/* global button hover effect */
+.button:hover {
+    opacity: 0.85;
+}
 
