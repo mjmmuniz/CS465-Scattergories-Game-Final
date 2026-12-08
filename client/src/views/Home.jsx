@@ -88,14 +88,14 @@ export default function Home({ onRoomJoined }) {
                         type='text'
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
-                        placeholder="enter username"
+                        placeholder="Enter username"
                         maxLength={20}
                         className='input-username'
                         required
                     />
                     <br />
                     <SubmitButton
-                        label={'create lobby'}
+                        label={'Create lobby'}
                         className='button create-lobby' 
                     />
                 </form> 
@@ -121,7 +121,7 @@ export default function Home({ onRoomJoined }) {
                         type='text'
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
-                        placeholder="enter username"
+                        placeholder="Enter username"
                         maxLength={20}
                         className='input-username'
                         required
@@ -130,7 +130,7 @@ export default function Home({ onRoomJoined }) {
                         type='text'
                         value={roomCode}
                         onChange={(e) => setRoomCode(e.target.value)}
-                        placeholder="enter room code"
+                        placeholder="Enter game code"
                         minLength={4} 
                         maxLength={4}
                         className='input-username'
@@ -144,19 +144,12 @@ export default function Home({ onRoomJoined }) {
                 </form> 
             </div>
         );
-    }
+    } 
 
     return (
         <main>
             <div className='home-container'>
-                <BackButton
-                    label={'Instructions'}
-                    onClick={() => {
-                        setErrorMessage('');
-                        setShowInstructions(true);
-                    }}
-                    className={'instructions-link'}
-                /> 
+               <div className='top-btn-gap'></div> 
                 <Header />
                 <div className='game-options'>
                 <ClickButton
@@ -172,6 +165,14 @@ export default function Home({ onRoomJoined }) {
                     className={'home-item button'}
                 />
                 </div>
+                <BackButton
+                    label={'How to play'}
+                    onClick={() => {
+                        setErrorMessage('');
+                        setShowInstructions(true);
+                    }}
+                    className={'instructions-link'}
+                />
             </div>
         </main> 
     );

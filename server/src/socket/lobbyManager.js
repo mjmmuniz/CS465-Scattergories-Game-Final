@@ -73,7 +73,7 @@ module.exports = function manageLobby(io, socket) {
         const result = roomManager.getLetter(roomCode, socket.id);
 
         if (result.error) {
-            socket.emit('room_error', { message: result.error });
+            socket.emit('lobby_error', { message: result.error });
             return;
         }
     
@@ -84,7 +84,7 @@ module.exports = function manageLobby(io, socket) {
         const result = roomManager.readyUp(roomCode, socket.id);
 
         if (result.error) {
-            socket.emit('room_error', { message: result.error });
+            socket.emit('lobby_error', { message: result.error });
             return;
         }
 
@@ -100,7 +100,6 @@ module.exports = function manageLobby(io, socket) {
 		    socket.emit('room_error', { message: result.error });
 		    return;
 		}
-
 		result.room.categories = randomCategories;
 
 		io.to(result.room.code).emit('room_updated', result.room);

@@ -9,6 +9,8 @@ import ClickButton from './components/ClickButton';
 import './styles/styles.css';
 import './styles/header.css';
 import './styles/home.css';
+import './styles/lobby.css';
+import './styles/dice.css';
 
 export default function App() {
   const [view, setView] = useState('home'); // home, lobby, gameplay, voting, results
@@ -84,21 +86,9 @@ export default function App() {
       </div>
     );
   }
-
   // passing handleRoomJoined function as a prop to Home
   return (
     <div>
-      {roomError && (
-        <div role='alert'>
-          <span>{roomError}</span>
-          <ClickButton
-            label={'dismiss'}
-            type={'button'}
-            onClick={() => setRoomError(null)}
-            className={''}
-          />
-        </div>
-      )}
       {currView}
     </div>
   ); 

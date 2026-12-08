@@ -1,0 +1,98 @@
+/* --- LOBBY STYLES --- */
+
+/* player list item */
+.player-list {
+    grid-area: player-list;
+    padding-top: 30px; 
+    padding-left: 50px;
+}
+
+.player-list-title {
+    font-family: var(--font-sans);
+    font-size: 2.5rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.player-list-players {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    text-align: start;
+}
+
+/* alphabet die item */
+.letter-dice {
+    grid-area: letter-dice;
+    display: flex;
+    flex-direction: column;
+    padding-top: 25px;
+    padding-bottom: 50px;
+    justify-content: center;
+    justify-self: center;
+}
+
+.reroll-btn {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    background-color: var(--off-white);
+    color: var(--almost-black);
+    text-decoration: underline;
+    place-self: center;
+    border: none;
+    max-width: 10rem;  
+    padding-top: 0;
+}
+
+.reroll-btn:hover {
+    color: var(--red);
+}
+
+/* ready up or start game item */
+.start-btn {
+    grid-area: start-btn;
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    justify-content: center;
+    align-self: end;
+    padding-bottom: 20px;
+}
+
+.lobby-start-btn {
+    font-family: var(--font-sans);
+    font-size: 1.3rem;
+    background-color: var(--red);
+    color: var(--off-white);
+    place-self: center;
+    border: 1px solid;
+    max-width: 12rem; 
+}
+
+/* game code item */
+.game-code {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    grid-area: game-code;
+}
+
+/* lobby container */
+.lobby-container {
+    display: grid;
+    box-sizing: border-box;
+    min-height: 100dvh;
+    max-width: 753px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto auto;
+    justify-content: center;
+    align-content: start;
+    justify-items: center;
+    align-items: start; 
+    margin-inline: auto;
+    overflow-y: auto;
+    grid-template-areas:
+        'top-btn-gap    top-btn-gap'
+        'header         header'
+        'player-list    letter-dice'
+        'start-btn      start-btn'
+        'game-code      game-code';
+}

@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap');
 
-/* --- GENERAL STYLES --- */
+/* --- GLOBAL STYLES --- */
 
 /* global variables */
 :root {
@@ -14,7 +14,6 @@
     --green: #07511B;
     --purple: #6F188C;
     --yellow: #FFED9E;
-
 }
 
 body {
@@ -23,13 +22,13 @@ body {
 }
 
 /* placeholder for header */
-.header-gap {
+.top-btn-gap {
+    grid-area: top-btn-gap;
     box-sizing: border-box;
-    margin-top: -8px;
-    margin-left: -8px;
     width: 100vw;
-    height: 60px;
-    background-color: var(--red);
+    min-height: 50.4px;
+    max-height: 50.4px;
+    background-color: var(--off-white);
 }
 
 /* global button */
