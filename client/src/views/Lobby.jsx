@@ -11,6 +11,7 @@ export default function Lobby({ room, roomCode, currSocketId }) {
     const isHost = Boolean(currPlayer?.isHost);                         // if the current player is the host or not
     const isReady = Boolean(currPlayer?.isReady);                       // if the current player has ready upped or not
     const [errorMessage, setErrorMessage] = useState('');               // sets error message
+    const [isRolling, setIsRolling] = useState(false);                  // sets dice roll
 
     // handles lobby errors through event listener
     useEffect(() => {
@@ -29,6 +30,7 @@ export default function Lobby({ room, roomCode, currSocketId }) {
     // get_letter event is sent to lobbyManager.js with room code
     const handleGetLetter = () => {
         if (!isHost) return;
+        setErrorMessage('');
         socket.emit('get_letter', { roomCode })
     }
 
@@ -36,7 +38,7 @@ export default function Lobby({ room, roomCode, currSocketId }) {
     // ready_game event is sent to lobbyManager.js with room code
     const handleReady = () => {
         if (isReady) return;
-        //setErrorMessage('');
+        setErrorMessage('');
         socket.emit('ready_game', { roomCode });
     }
 
@@ -44,7 +46,7 @@ export default function Lobby({ room, roomCode, currSocketId }) {
     // start_game event is sent to lobbyManager.js with room code
     const handleStart = () => {
         if (!isHost) return; 
-        //setErrorMessage('');
+        setErrorMessage('');
         socket.emit('start_game', { roomCode });
     }
 
@@ -67,7 +69,12 @@ export default function Lobby({ room, roomCode, currSocketId }) {
                     </ul>
                 </div>
                 <div className='letter-dice'>
-                    <span><AlphabetDie letter={room.letter} /></span>
+                    <span onAnimationEnd={() => setIsRolling(false)}>
+                        <AlphabetDie 
+                            letter={room.letter} 
+                            isRolling={isRolling} 
+                        />
+                    </span>
                     <br/>
                     {isHost && (
                         <ClickButton
@@ -75,6 +82,7 @@ export default function Lobby({ room, roomCode, currSocketId }) {
                             type={'button'}
                             onClick={() => {
                                 setErrorMessage('');
+                                setIsRolling(true);
                                 handleGetLetter();
                             }}
                             className={'button reroll-btn'}
