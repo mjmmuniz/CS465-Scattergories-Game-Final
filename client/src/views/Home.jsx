@@ -6,7 +6,6 @@ import ClickButton from '../components/ClickButton';
 import SubmitButton from '../components/SubmitButton';
 import { socket } from '../Socket';
 
-import { IoIosArrowBack } from 'react-icons/io';
 import BackButton from '../components/BackButton';
 
 export default function Home({ onRoomJoined }) {
@@ -146,10 +145,6 @@ export default function Home({ onRoomJoined }) {
             </div>
         );
     }
-
-    
-
-
 
     return (
         <main>
