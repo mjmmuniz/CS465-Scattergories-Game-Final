@@ -1,5 +1,5 @@
 // lobby screen to see active players and key letter
-
+import { useEffect, useState } from 'react';
 import { socket } from '../Socket';
 import AlphabetDie from '../components/AlphabetDie';
 import ClickButton from '../components/ClickButton';
@@ -9,6 +9,19 @@ export default function Lobby({ room, roomCode, currSocketId }) {
     const currPlayer = room.players.find((p) => p.id === currSocketId);
     const isHost = Boolean(currPlayer?.isHost);
     const isReady = Boolean(currPlayer?.isReady);
+    const [errorMessage, setErrorMessage] = useState('');
+
+    useEffect(() => {
+        const handleLobbyError = ({ message } = {}) => {
+            setErrorMessage(message || 'error in lobby');
+        };
+
+        socket.on('lobby_error', handleLobbyError);
+
+        return () => {
+            socket.off('lobby_error', handleLobbyError);
+        }
+    }, []);
 
     const handleGetLetter = () => {
         if (!isHost) return;
@@ -17,11 +30,13 @@ export default function Lobby({ room, roomCode, currSocketId }) {
 
     const handleReady = () => {
         if (isReady) return;
+        //setErrorMessage('');
         socket.emit('ready_game', { roomCode });
     }
 
     const handleStart = () => {
         if (!isHost) return; 
+        //setErrorMessage('');
         socket.emit('start_game', { roomCode });
     }
 
@@ -45,12 +60,16 @@ export default function Lobby({ room, roomCode, currSocketId }) {
                 
                 <div className='letter-dice'>
                     <span><AlphabetDie letter={room.letter} /></span>
+                    <br/>
                     {isHost && (
                         <ClickButton
                             label={'Re-roll'}
                             type={'button'}
-                            onClick={handleGetLetter}
-                            className={''}
+                            onClick={() => {
+                                setErrorMessage('');
+                                handleGetLetter();
+                            }}
+                            className={'button reroll-btn'}
                         />
                     )}
                 </div>
@@ -60,7 +79,10 @@ export default function Lobby({ room, roomCode, currSocketId }) {
                         <ClickButton
                             label={'Ready'}
                             type={'button'}
-                            onClick={handleReady}
+                            onClick={() => {
+                                setErrorMessage('');
+                                handleReady();
+                            }}
                             className={'button lobby-start-btn'}
                         />
                     )}
@@ -69,17 +91,22 @@ export default function Lobby({ room, roomCode, currSocketId }) {
                         <ClickButton
                             label={'Start game'}
                             type={'button'}
-                            onClick={handleStart}
+                            onClick={() => {
+                                setErrorMessage('');
+                                handleStart();
+                            }}
                             className={'button lobby-start-btn'}
                         /> 
                     )}
+                    <br/>
+                    {errorMessage && <p role='alert'>{errorMessage}</p>}
                 </div>
                 
                 <div className='game-code'>
                     <span> Game code: {roomCode}</span>
                 </div>
-
             </div>
         </main>
+
     );
 }

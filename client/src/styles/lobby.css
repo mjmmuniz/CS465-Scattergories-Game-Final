@@ -22,12 +22,27 @@
 
 .letter-dice {
     grid-area: letter-dice;
+    display: flex;
+    flex-direction: column;
     padding-top: 10px;
+    justify-content: center;
+    justify-self: center;
+}
+
+.reroll-btn {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    background-color: var(--almost-black);
+    color: var(--off-white);
+    place-self: center;
+    border: 1px solid;
+    max-width: 10rem;  
 }
 
 .start-btn {
     grid-area: start-btn;
     display: flex;
+    flex-direction: column;
     align-content: center;
     justify-content: center;
     align-self: end;
@@ -36,12 +51,12 @@
 
 .lobby-start-btn {
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: 1.3rem;
     background-color: var(--red);
     color: var(--off-white);
     place-self: center;
     border: 1px solid;
-    max-width: 10rem; 
+    max-width: 12rem; 
 }
 
 .game-code {
@@ -54,15 +69,15 @@
     display: grid;
     box-sizing: border-box;
     min-height: 100dvh;
-    /*max-width: 753px;*/
+    max-width: 753px;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto 1fr 1fr 1fr;
+    grid-template-rows: auto auto auto auto auto;
     justify-content: center;
     align-content: start;
     justify-items: center;
     align-items: start; 
-    /*justify-content: center;
-    margin-inline: auto;*/
+    justify-content: center;
+    margin-inline: auto;
     overflow-y: auto;
     grid-template-areas:
         'top-btn-gap    top-btn-gap'
