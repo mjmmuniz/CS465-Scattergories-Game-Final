@@ -1,4 +1,5 @@
-// lobby screen to see active players and key letter
+// lobby screen to see active players, key letter, and ready up / start game
+
 import { useEffect, useState } from 'react';
 import { socket } from '../Socket';
 import AlphabetDie from '../components/AlphabetDie';
@@ -6,11 +7,12 @@ import ClickButton from '../components/ClickButton';
 import Header from '../components/Header';
 
 export default function Lobby({ room, roomCode, currSocketId }) {
-    const currPlayer = room.players.find((p) => p.id === currSocketId);
-    const isHost = Boolean(currPlayer?.isHost);
-    const isReady = Boolean(currPlayer?.isReady);
-    const [errorMessage, setErrorMessage] = useState('');
+    const currPlayer = room.players.find((p) => p.id === currSocketId); // current player id
+    const isHost = Boolean(currPlayer?.isHost);                         // if the current player is the host or not
+    const isReady = Boolean(currPlayer?.isReady);                       // if the current player has ready upped or not
+    const [errorMessage, setErrorMessage] = useState('');               // sets error message
 
+    // handles lobby errors through event listener
     useEffect(() => {
         const handleLobbyError = ({ message } = {}) => {
             setErrorMessage(message || 'error in lobby');
@@ -23,23 +25,30 @@ export default function Lobby({ room, roomCode, currSocketId }) {
         }
     }, []);
 
+    // only valid if current player is host
+    // get_letter event is sent to lobbyManager.js with room code
     const handleGetLetter = () => {
         if (!isHost) return;
         socket.emit('get_letter', { roomCode })
     }
 
+    // only valid if current player has not ready upped
+    // ready_game event is sent to lobbyManager.js with room code
     const handleReady = () => {
         if (isReady) return;
         //setErrorMessage('');
         socket.emit('ready_game', { roomCode });
     }
 
+    // only valid if current player is host
+    // start_game event is sent to lobbyManager.js with room code
     const handleStart = () => {
         if (!isHost) return; 
         //setErrorMessage('');
         socket.emit('start_game', { roomCode });
     }
 
+    // lobby page view with active player list, game letter, room code, and button to ready up / start game
     return (
         <main>
             <div className='lobby-container'>
@@ -57,7 +66,6 @@ export default function Lobby({ room, roomCode, currSocketId }) {
                         ))}
                     </ul>
                 </div>
-                
                 <div className='letter-dice'>
                     <span><AlphabetDie letter={room.letter} /></span>
                     <br/>
@@ -73,7 +81,6 @@ export default function Lobby({ room, roomCode, currSocketId }) {
                         />
                     )}
                 </div>
-                
                 <div className='start-btn'>
                     {!isHost && !isReady && (
                         <ClickButton
@@ -86,7 +93,6 @@ export default function Lobby({ room, roomCode, currSocketId }) {
                             className={'button lobby-start-btn'}
                         />
                     )}
-
                     {isHost && (
                         <ClickButton
                             label={'Start game'}
@@ -101,12 +107,10 @@ export default function Lobby({ room, roomCode, currSocketId }) {
                     <br/>
                     {errorMessage && <p role='alert'>{errorMessage}</p>}
                 </div>
-                
                 <div className='game-code'>
                     <span> Game code: {roomCode}</span>
                 </div>
             </div>
         </main>
-
     );
 }

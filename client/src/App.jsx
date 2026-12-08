@@ -5,22 +5,22 @@ import { useState, useEffect } from 'react';
 import { socket } from './Socket';
 import Home from './views/Home';
 import Lobby from './views/Lobby';
-import ClickButton from './components/ClickButton';
 import './styles/styles.css';
 import './styles/header.css';
 import './styles/home.css';
+import './styles/instructions.css';
 import './styles/lobby.css';
 import './styles/dice.css';
 
 export default function App() {
-  const [view, setView] = useState('home'); // home, lobby, gameplay, voting, results
-  const [room, setRoom] = useState(null);
-  const [roomCode, setRoomCode] = useState(null);
-  const [roomError, setRoomError] = useState(null);
+  const [view, setView] = useState('home');         // home, lobby, gameplay, voting, results
+  const [room, setRoom] = useState(null);           // sets specific room
+  const [roomCode, setRoomCode] = useState(null);   // sets specific room code
+  const [roomError, setRoomError] = useState(null); // sets room error message
 
   // socket events
   useEffect(() => {
-    const handleRoomUpdated = (updatedRoom) => { // updatedRoom emitted from lobbyManager
+    const handleRoomUpdated = (updatedRoom) => { // updatedRoom emitted from lobbyManager.js
       setRoomError(null);
       setRoom(updatedRoom);
       setRoomCode(updatedRoom.code);
@@ -49,15 +49,18 @@ export default function App() {
     };
   }, []);
 
-  // joining a room and switching to lobby
+  // handles joining a room and switching to lobby
+  // passes state to Home.jsx
   const handleRoomJoined = ({ roomCode: joinedCode, room: initialRoom }) => {
     setRoomCode(joinedCode);
     setRoom(initialRoom);
     setView('lobby');
   };
 
+  // view is set to home
   let currView = <Home onRoomJoined={handleRoomJoined} />;
 
+  // view is lobby and room exists
   if (view === 'lobby' && room) {
     currView = (
       <Lobby
@@ -68,6 +71,7 @@ export default function App() {
     );
   }
 
+  // view is gameplay and room exists
   if (view == 'gameplay' && room) {
     currView = (
       <div>
@@ -80,7 +84,7 @@ export default function App() {
   return (
     <div>
       {currView}
+      {roomError && <p role='alert'>{roomError}</p>}
     </div>
   ); 
-
 }

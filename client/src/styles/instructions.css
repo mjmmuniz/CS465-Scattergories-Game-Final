@@ -1,0 +1,41 @@
+/* --- INSTRUCTIONS STYLES --- */
+
+/* instructions item */
+.instructions {
+    grid-area: instructions;
+    max-width: 753px;
+    margin: 10px;
+    margin-bottom: 30px;
+    justify-self: center;
+}
+
+.instructions-h1 {
+    font-family: var(--font-sans);
+}
+
+.instructions-h2 {
+    font-family: var(--font-sans);
+    margin-left: 10px;
+}
+
+.instructions-p {
+    font-family: var(--font-sans);
+    margin-left: 40px;
+}
+
+/* instructions grid container */
+.instructions-container {
+    display: grid;
+    box-sizing: border-box;
+    min-height: 100dvh;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    justify-content: center;
+    align-content: start;
+    align-items: start;
+    overflow-y: auto; 
+    grid-template-areas: 
+        'back-btn'
+        'header'
+        'instructions';
+}
