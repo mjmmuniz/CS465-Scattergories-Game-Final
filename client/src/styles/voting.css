@@ -106,3 +106,16 @@
   font-weight: bold;
   cursor: pointer;
 }
+.voting-instructions {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  background: #f5f2ff;
+  border-radius: 10px;
+  font-size: 0.5rem;
+  color: #555;
+  text-align: left;
+}
+
+.voting-instructions p {
+  margin: 0.25rem 0;
+}

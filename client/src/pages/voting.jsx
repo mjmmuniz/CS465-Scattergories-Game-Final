@@ -63,7 +63,13 @@ export default function Voting({ onFinish }) {
   return (
     <div className="voting-page">
       <h1>Voting</h1>
-      <p className="voting-subtitle">Vote on the other players' answers</p>
+      <p className="voting-subtitle">Choose whether the answer below fit the category.</p>
+      <div className="voting-instruction">
+        <p>
+          An answer is <strong>valid</strong> is it fits the category and starts with the letter <strong>{round.letter}</strong>
+        </p>
+        <p>Vote on every answer before submitting</p>
+      </div>
 
       <h2 className="category-title">
         <span className="category-number">
