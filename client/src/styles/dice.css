@@ -1,3 +1,6 @@
+/* --- ALPHABET DIE STYLES --- */
+
+/* container */
 .alpha-die {
     position: relative;
     display: inline-block;
@@ -5,6 +8,7 @@
     height: 200px;
 }
 
+/* image of die */
 .die-img {
     display: block;
     width: 100%;
@@ -12,6 +16,7 @@
     object-fit: contain;
 }
 
+/* letter for die */
 .die-letter {
     position: absolute;
     top: 50%;

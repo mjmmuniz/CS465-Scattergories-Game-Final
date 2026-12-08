@@ -12,6 +12,7 @@ header {
     justify-content: center;
     overflow-y: auto;
 }
+
 /* header content */
 .header-text {
     font-family: var(--font-sans);

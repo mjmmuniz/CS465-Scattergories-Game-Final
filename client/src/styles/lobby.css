@@ -1,8 +1,9 @@
+/* --- LOBBY STYLES --- */
 
-/* lobby */
+/* player list item */
 .player-list {
     grid-area: player-list;
-    padding-top: 10px; 
+    padding-top: 30px; 
     padding-left: 50px;
 }
 
@@ -17,14 +18,15 @@
     font-family: var(--font-serif);
     font-size: 1rem;
     text-align: start;
-
 }
 
+/* alphabet die item */
 .letter-dice {
     grid-area: letter-dice;
     display: flex;
     flex-direction: column;
-    padding-top: 10px;
+    padding-top: 25px;
+    padding-bottom: 50px;
     justify-content: center;
     justify-self: center;
 }
@@ -32,13 +34,20 @@
 .reroll-btn {
     font-family: var(--font-sans);
     font-size: 1rem;
-    background-color: var(--almost-black);
-    color: var(--off-white);
+    background-color: var(--off-white);
+    color: var(--almost-black);
+    text-decoration: underline;
     place-self: center;
-    border: 1px solid;
+    border: none;
     max-width: 10rem;  
+    padding-top: 0;
 }
 
+.reroll-btn:hover {
+    color: var(--red);
+}
+
+/* ready up or start game item */
 .start-btn {
     grid-area: start-btn;
     display: flex;
@@ -59,12 +68,14 @@
     max-width: 12rem; 
 }
 
+/* game code item */
 .game-code {
     font-family: var(--font-sans);
     font-size: 1rem;
     grid-area: game-code;
 }
 
+/* lobby container */
 .lobby-container {
     display: grid;
     box-sizing: border-box;
@@ -76,7 +87,6 @@
     align-content: start;
     justify-items: center;
     align-items: start; 
-    justify-content: center;
     margin-inline: auto;
     overflow-y: auto;
     grid-template-areas:
@@ -86,4 +96,3 @@
         'start-btn      start-btn'
         'game-code      game-code';
 }
-
