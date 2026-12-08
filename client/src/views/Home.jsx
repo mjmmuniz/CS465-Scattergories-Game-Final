@@ -31,6 +31,7 @@ export default function Home({ onRoomJoined }) {
             setErrorMessage(message || 'Unable to enter room.');
         };
 
+        // listens for events from lobbyManager.js
         socket.on('room_joined', handleRoomJoined);
         socket.on('room_error', handleRoomError);
         

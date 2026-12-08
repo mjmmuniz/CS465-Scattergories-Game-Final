@@ -9,15 +9,18 @@
     justify-self: center;
 }
 
+/* instructions header */
 .instructions-h1 {
     font-family: var(--font-sans);
 }
 
+/* instructions steps */
 .instructions-h2 {
     font-family: var(--font-sans);
     margin-left: 10px;
 }
 
+/* instructions content */
 .instructions-p {
     font-family: var(--font-sans);
     margin-left: 40px;
