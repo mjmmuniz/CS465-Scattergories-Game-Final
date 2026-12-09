@@ -1,0 +1,108 @@
+/* --- GAMEPLAY STYLES --- */
+
+/* category and answer item */
+.category-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 20px;
+    background-color: var(--off-white);
+    border: 1px solid var(--almost-black);
+    border-radius: 10px;
+}
+
+.category-row h2 {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-align: left;
+    flex: 1;
+    margin: 0;
+}
+
+.category-row input {
+    box-sizing: border-box;
+    width: 50%;
+    padding: 10px;
+    background-color: var(--off-white);
+    color: var(--almost-black);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    border: 1px solid var(--almost-black);
+    border-radius: 10px;
+}
+
+.category-row input:focus {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+/* submit answers button */
+.submit-answers-btn {
+    font-family: var(--font-sans);
+    font-size: 1.3rem;
+    background-color: var(--red);
+    color: var(--off-white);
+    place-self: center;
+    border: 1px solid var(--almost-black);
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin: 25px 0;
+    cursor: pointer;
+}
+
+.submit-answers-btn:hover {
+    filter: brightness(0.9);
+}
+
+/* gameplay category list */
+.category-list {
+    grid-area: category-list;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 600px;
+    box-sizing: border-box;
+    padding: 20px;
+    margin-inline: auto;
+}
+
+/* gameplay title and letter */
+.gameplay-title {
+    grid-area: gameplay-title;
+    font-family: var(--font-sans);
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+.gameplay-letter {
+    grid-area: gameplay-letter;
+    font-family: var(--font-sans);
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+/* gameplay page container */
+.gameplay-container {
+    display: grid;
+    box-sizing: border-box;
+    min-height: 100dvh;
+    max-width: 753px;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    justify-content: center;
+    align-content: start;
+    justify-items: center;
+    align-items: start;
+    margin-inline: auto;
+    overflow-y: auto;
+    grid-template-areas:
+        'header'
+        'gameplay-title'
+        'gameplay-letter'
+        'category-list';
+}
