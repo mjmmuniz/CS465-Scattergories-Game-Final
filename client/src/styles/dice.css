@@ -1,0 +1,28 @@
+/* --- ALPHABET DIE STYLES --- */
+
+/* container */
+.alpha-die {
+    position: relative;
+    display: inline-block;
+    width: 200px;
+    height: 200px;
+}
+
+/* image of die */
+.die-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* letter for die */
+.die-letter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.7rem;
+    line-height: 1;
+    color: var(--almost-black);
+}

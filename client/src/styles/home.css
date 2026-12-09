@@ -1,31 +1,6 @@
 /* --- HOME VIEW STYLES --- */
 
-/* applicable to all buttons in home grid */
-.instructions-link {
-    grid-area: instructions-link;
-    background-color: var(--off-white);
-    color: var(--almost-black);
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
-    text-decoration: underline;
-    border: none;
-    line-height: 2;
-    width: 8rem;
-}
-.home-item {
-    font-family: var(--font-sans);
-    font-size: 3rem;
-    background-color: var(--off-white);
-    color: var(--almost-black);
-    width: 29rem;
-    place-self: center;
-    border: none;
-    padding: 0;
-}
-.home-item:hover {
-    text-decoration: underline;
-}
-/* join button */
+/* button options item */
 .game-options{
     grid-area: game-options;
     display: flex;
@@ -38,22 +13,61 @@
     margin-top: 5rem;
 }
 
+.home-item {
+    font-family: var(--font-sans);
+    font-size: 3rem;
+    background-color: var(--off-white);
+    color: var(--almost-black);
+    width: 29rem;
+    place-self: center;
+    border: none;
+    padding: 0;
+}
+
+.home-item:hover {
+    color: var(--red);
+    text-decoration: underline;
+}
+
+/* instructions item */
+.instructions-link {
+    grid-area: instructions-link;
+    background-color: var(--off-white);
+    color: var(--almost-black);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    text-decoration: underline;
+    border: none;
+    padding-top: 20px;
+    line-height: 2;
+    width: 10rem;
+    place-self: center;
+}
+
+.instructions-link:hover {
+    color: var(--red);
+}
 
 /* home grid container */
 .home-container {
     display: grid;
     box-sizing: border-box;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto 1fr;
     min-height: 100dvh;
-    place-content: center;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    justify-content: center;
+    align-content: start;
+    justify-items: center;
+    align-items: start; 
     overflow-y: auto; 
     grid-template-areas: 
-        'instructions-link'
+        'top-btn-gap'
         'header'
-        'game-options';
+        'game-options'
+        'instructions-link';
 }
 
+/* back button item */
 .back-btn {
     grid-area: back-btn;
     background-color: var(--off-white);
@@ -66,19 +80,7 @@
     width: 6rem;
 }
 
-.instructions-link {
-    grid-area: instructions-link;
-    background-color: var(--off-white);
-    color: var(--almost-black);
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
-    text-decoration: underline;
-    border: none;
-    line-height: 2;
-    width: 8rem;
-}
-
-/* create */
+/* create item */
 .create-prompt {
     grid-area: create-prompt;
     place-self: center;
@@ -93,7 +95,7 @@
 .input-username {
     box-sizing: border-box;
     background-color: var(--off-white);
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-size: 1rem;
     border-radius: 10px;
     border-style: solid;
@@ -112,6 +114,7 @@
     max-width: 10rem;
 }
 
+/* create game page container */
 .create-container {
     display: grid;
     box-sizing: border-box;
@@ -126,8 +129,7 @@
         'create-prompt';
 }
 
-
-/* join */
+/* join item */
 .join-prompt {
     grid-area: join-prompt;
     place-self: center;
@@ -149,6 +151,7 @@
     max-width: 10rem;
 }
 
+/* join game page container */
 .join-container {
     display: grid;
     box-sizing: border-box;
