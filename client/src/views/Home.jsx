@@ -1,21 +1,21 @@
 // home screen to create a game, join a game, and see instructions
 
 import { useEffect, useState } from 'react';
+import { socket } from '../Socket';
 import Header from '../components/Header';
 import ClickButton from '../components/ClickButton';
 import SubmitButton from '../components/SubmitButton';
-import { socket } from '../Socket';
-
 import BackButton from '../components/BackButton';
 
 export default function Home({ onRoomJoined }) {
-    const [createGame, setCreateGame] = useState(false);
-    const [joinGame, setJoinGame] = useState(false);
-    const [showInstructions, setShowInstructions] = useState(false);
-    const [username, setUsername] = useState('');
-    const [roomCode, setRoomCode] = useState('');
-    const [errorMessage, setErrorMessage] = useState('');
+    const [createGame, setCreateGame] = useState(false);                // sets create game view
+    const [joinGame, setJoinGame] = useState(false);                    // sets join game view
+    const [showInstructions, setShowInstructions] = useState(false);    // sets instructions view
+    const [username, setUsername] = useState('');                       // sets usernames
+    const [roomCode, setRoomCode] = useState('');                       // sets room code
+    const [errorMessage, setErrorMessage] = useState('');               // sets error message
    
+    // handles rooms being joined through event listener
     useEffect(() => {
         const handleRoomJoined = ({ roomCode, room }) => {
             console.log('room joined');
@@ -26,10 +26,12 @@ export default function Home({ onRoomJoined }) {
             }
         };
 
+        // handles room error messages
         const handleRoomError = ({ message }) => {
             setErrorMessage(message || 'Unable to enter room.');
         };
 
+        // listens for events from lobbyManager.js
         socket.on('room_joined', handleRoomJoined);
         socket.on('room_error', handleRoomError);
         
@@ -39,7 +41,8 @@ export default function Home({ onRoomJoined }) {
         }
     }, [onRoomJoined]);
 
-    //create info is gathered
+    // create room info is gathered
+    // create_room event is sent to lobbyManager.js with username
     const handleCreate=(e) => {
         e.preventDefault();
         setErrorMessage('');
@@ -47,30 +50,54 @@ export default function Home({ onRoomJoined }) {
         socket.emit('create_room', { username });
     };
 
+    // join room info is gathered
+    // join_room event is sent to lobbyManager.js with username and room code
     const handleJoin=(e) => {
         e.preventDefault();
         setErrorMessage('');
         socket.emit('join_room', { username, roomCode });
     };
 
+    // instructions view is displayed while true
     if (showInstructions) {
         return (
-            <div>
-                <h2>Instructions</h2>
-                <p>... ... ...</p>
-                <ClickButton
-                    label={'Back'}
-                    type={'reset'}
+            <div className='instructions-container'>
+                <BackButton
+                    label={'< Back'}
                     onClick={() => {
                         setErrorMessage('');
                         setShowInstructions(false);
                     }}
-                    className={''}
+                    className={'back-btn'}
                 />
+                <Header />
+                <div className='instructions'>
+                    <h1 className='instructions-h1'>How to play</h1>
+                    <h2 className='instructions-h2'>1. Create/join a game</h2>
+                    <p className='instructions-p'>Enter your username and the 4 digit game code to join an existing room</p>
+                    <h2 className='instructions-h2'>2. Determine game letter</h2> 
+                    <p className='instructions-p'>The game letter to be used for the round will be displayed in the lobby</p>
+                    <p className='instructions-p'>The host is able to re-roll for a different letter</p>
+                    <h2 className='instructions-h2'>3. Begin gameplay</h2>
+                    <p className='instructions-p'>Once all players are ready, the host can start the game</p>
+                    <p className='instructions-p'>Everyone will have 3 minutes to enter unique answers that fit into the 12 provided categories and begin with the game letter</p>
+                    <h2 className='instructions-h2'>4. Vote</h2>
+                    <p className='instructions-p'>Vote on whether or not the other player's answers are valid</p>
+                    <p className='instructions-p'>Valid answers must 
+                        <ul>
+                            <li>Start with the game letter (excluding articles like a/an/the)</li>
+                            <li>Fit into the corresponding category</li>
+                            <li>Not match anyone else's answer for that category</li>
+                        </ul>
+                    </p>
+                    <p className='instructions-p'>An answer may only be used once in a round for each player</p>
+                    <p className='instructions-p'>Each majority voted valid answer gets 1 point</p>
+                </div>
             </div>
         );
     }
 
+    // create game view is displayed while true
     if (createGame) {
         return (
             <div className='create-container'>
@@ -104,6 +131,7 @@ export default function Home({ onRoomJoined }) {
         );
     }
 
+    // join game view is displayed while true
     if (joinGame) {
         return (
             <div className='join-container'>
@@ -146,6 +174,7 @@ export default function Home({ onRoomJoined }) {
         );
     } 
 
+    // home page view with options to create a game, join a game, or see instructions
     return (
         <main>
             <div className='home-container'>

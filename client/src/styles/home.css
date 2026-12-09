@@ -1,6 +1,6 @@
 /* --- HOME VIEW STYLES --- */
 
-/* button options item */
+/* game options item */
 .game-options{
     grid-area: game-options;
     display: flex;
@@ -13,6 +13,7 @@
     margin-top: 5rem;
 }
 
+/* join game & create game buttons */
 .home-item {
     font-family: var(--font-sans);
     font-size: 3rem;
@@ -24,6 +25,7 @@
     padding: 0;
 }
 
+/* join game & create game buttons hover effects */
 .home-item:hover {
     color: var(--red);
     text-decoration: underline;
@@ -44,6 +46,7 @@
     place-self: center;
 }
 
+/* instructions item hover effect */
 .instructions-link:hover {
     color: var(--red);
 }
@@ -67,20 +70,7 @@
         'instructions-link';
 }
 
-/* back button item */
-.back-btn {
-    grid-area: back-btn;
-    background-color: var(--off-white);
-    color: var(--almost-black);
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
-    text-decoration: underline;
-    border: none;
-    line-height: 2;
-    width: 6rem;
-}
-
-/* create item */
+/* create game item */
 .create-prompt {
     grid-area: create-prompt;
     place-self: center;
@@ -92,6 +82,8 @@
     align-content: start;
 }
 
+/* input username field */
+/* also used for input game code */
 .input-username {
     box-sizing: border-box;
     background-color: var(--off-white);
@@ -104,6 +96,12 @@
     text-align: center;
 }
 
+/* input field border thickens when clicked */
+.input-username:focus {
+    outline: 1.5px solid var(--almost-black);
+}
+
+/* create lobby submit button */
 .create-lobby {
     font-family: var(--font-sans);
     font-size: 1rem;
@@ -129,7 +127,7 @@
         'create-prompt';
 }
 
-/* join item */
+/* join game item */
 .join-prompt {
     grid-area: join-prompt;
     place-self: center;
@@ -141,6 +139,7 @@
     align-content: start;
 }
 
+/* join lobby submit button */
 .join-game {
     font-family: var(--font-sans);
     font-size: 1rem;
