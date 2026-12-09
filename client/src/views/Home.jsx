@@ -5,9 +5,8 @@ import { socket } from '../Socket';
 import Header from '../components/Header';
 import ClickButton from '../components/ClickButton';
 import SubmitButton from '../components/SubmitButton';
-import { socket } from '../Socket';
-import '../styles/styles.css';
 import BackButton from '../components/BackButton';
+import '../styles/styles.css';
 
 export default function Home({ onRoomJoined }) {
     const [createGame, setCreateGame] = useState(false);                // sets create game view
