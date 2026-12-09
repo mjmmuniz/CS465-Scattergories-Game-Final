@@ -74,24 +74,24 @@ export default function Home({ onRoomJoined }) {
                 <div className='instructions'>
                     <h1 className='instructions-h1'>How to play</h1>
                     <h2 className='instructions-h2'>1. Create/join a game</h2>
-                    <p className='instructions-p'>enter your username and the 4 digit game code to join an existing room</p>
+                    <p className='instructions-p'>Enter your username and the 4 digit game code to join an existing room</p>
                     <h2 className='instructions-h2'>2. Determine game letter</h2> 
-                    <p className='instructions-p'>the game letter to be used for the round will be displayed in the lobby</p>
-                    <p className='instructions-p'>the host is able to re-roll for a different letter</p>
+                    <p className='instructions-p'>The game letter to be used for the round will be displayed in the lobby</p>
+                    <p className='instructions-p'>The host is able to re-roll for a different letter</p>
                     <h2 className='instructions-h2'>3. Begin gameplay</h2>
-                    <p className='instructions-p'>once all players are ready, the host can start the game</p>
-                    <p className='instructions-p'>everyone will have 3 minutes to enter unique answers that fit into the 12 provided categories and begin with the game letter</p>
+                    <p className='instructions-p'>Once all players are ready, the host can start the game</p>
+                    <p className='instructions-p'>Everyone will have 3 minutes to enter unique answers that fit into the 12 provided categories and begin with the game letter</p>
                     <h2 className='instructions-h2'>4. Vote</h2>
-                    <p className='instructions-p'>vote on whether or not the other player's answers are valid</p>
-                    <p className='instructions-p'>valid answers must 
+                    <p className='instructions-p'>Vote on whether or not the other player's answers are valid</p>
+                    <p className='instructions-p'>Valid answers must 
                         <ul>
-                            <li>start with the game letter (excluding articles like a/an/the)</li>
-                            <li>fit into the corresponding category</li>
-                            <li>not match anyone else's answer for that category</li>
+                            <li>Start with the game letter (excluding articles like a/an/the)</li>
+                            <li>Fit into the corresponding category</li>
+                            <li>Not match anyone else's answer for that category</li>
                         </ul>
                     </p>
-                    <p className='instructions-p'>an answer may only be used once in a round for each player</p>
-                    <p className='instructions-p'>each majority voted valid answer gets 1 point</p>
+                    <p className='instructions-p'>An answer may only be used once in a round for each player</p>
+                    <p className='instructions-p'>Each majority voted valid answer gets 1 point</p>
                 </div>
             </div>
         );

@@ -4,7 +4,8 @@
 .player-list {
     grid-area: player-list;
     padding-top: 30px; 
-    padding-left: 50px;
+    padding-left: 20px;
+    justify-self: start;
 }
 
 /* player list title */
@@ -79,7 +80,7 @@
     box-sizing: border-box;
     min-height: 100dvh;
     max-width: 753px;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto auto auto;
     justify-content: center;
     align-content: start;
