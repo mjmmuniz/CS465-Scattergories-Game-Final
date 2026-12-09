@@ -15,7 +15,7 @@ import './styles/lobby.css';
 import './styles/dice.css';
 
 export default function App() {
-  const [view, setView] = useState('home'); // home, lobby, gameplay, voting, results
+  const [view, setView] = useState('results'); // home, lobby, gameplay, voting, results
   const [room, setRoom] = useState(null);
   const [roomCode, setRoomCode] = useState(null);
   const [roomError, setRoomError] = useState(null);
@@ -90,7 +90,10 @@ export default function App() {
   }
   if (view === 'results') {
     currView = (
-      <Results room={room} currSocketId={socket.id} roundScores={roundScores} />
+      <Results room={room} currSocketId={socket.id} roundScores={roundScores} onBackToLobby={() =>{
+        setRoundScores(null);
+        setView('lobby');
+      }} />
     );
   }
   

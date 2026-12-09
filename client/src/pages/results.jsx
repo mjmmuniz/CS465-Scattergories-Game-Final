@@ -2,7 +2,7 @@
 import { round } from '../mock/votingdata';
 import '../styles/result.css';
 
-export default function Results({ room, currSocketId, roundScores }) {
+export default function Results({ room, currSocketId, roundScores, onBackToLobby }) {
   console.log('roundScore:', roundScores);
   const players = room
     ? room.players
@@ -47,7 +47,7 @@ export default function Results({ room, currSocketId, roundScores }) {
         );
       })}
 
-      <button type='button' className='results-button'>
+      <button type='button' className='results-button' onClick={onBackToLobby}>
         Back Home
       </button>
     </div>
