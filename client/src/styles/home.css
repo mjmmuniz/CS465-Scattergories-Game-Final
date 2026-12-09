@@ -96,6 +96,11 @@
     text-align: center;
 }
 
+/* input field border thickens when clicked */
+.input-username:focus {
+    outline: 1.5px solid var(--almost-black);
+}
+
 /* create lobby submit button */
 .create-lobby {
     font-family: var(--font-sans);

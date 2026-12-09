@@ -36,19 +36,12 @@
 /* get new letter button */
 .reroll-btn {
     font-family: var(--font-sans);
-    font-size: 1rem;
-    background-color: var(--off-white);
-    color: var(--almost-black);
-    text-decoration: underline;
+    font-size: 0.9rem;
+    background-color: var(--almost-black);
+    color: var(--off-white);
     place-self: center;
-    border: none;
+    border: 1px solid;
     max-width: 10rem;  
-    padding-top: 0;
-}
-
-/* get new letter button hover effect */
-.reroll-btn:hover {
-    color: var(--red);
 }
 
 /* ready up or start game item */

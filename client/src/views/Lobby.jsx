@@ -78,7 +78,7 @@ export default function Lobby({ room, roomCode, currSocketId }) {
                     <br/>
                     {isHost && (
                         <ClickButton
-                            label={'Get new letter'}
+                            label={'Re-roll letter'}
                             type={'button'}
                             onClick={() => {
                                 setErrorMessage('');

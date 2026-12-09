@@ -18,6 +18,7 @@
 
 /* letter for die */
 .die-letter {
+    font-family: var(--font-sans);
     position: absolute;
     top: 50%;
     left: 50%;
