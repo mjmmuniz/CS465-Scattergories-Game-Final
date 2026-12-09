@@ -71,15 +71,25 @@ export default function App() {
     );
   }
 
-  // view is gameplay and room exists
-  if (view == 'gameplay' && room) {
+  
+// showing categories for gameplay 
+  if (view === 'gameplay' && room) {
     currView = (
       <div>
         <h1>Gameplay</h1>
+        <h2>Categories</h2>
+
+	{!room.categories || room.categories.length === 0 ? (
+		<p>Sorry, the categories could not be loaded... try loading a new room!</p>
+	) : (
+		room.categories.map(({ theme, item }) => (
+			<p key={theme}> {item} </p>
+		))
+	)}
       </div>
     );
   }
-  
+
   // passing handleRoomJoined function as a prop to Home
   return (
     <div>

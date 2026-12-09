@@ -201,6 +201,9 @@ class roomManager {
         if (!room) {
             return { error : 'room not found' };
         }
+	      if (room.phase !== 'lobby') {
+	          return { error: 'game already started' };
+	      }
         // if non-host player is attempting to start game return error
         if (room.hostId !== socketId) {
             return { error : 'only host can start game' };

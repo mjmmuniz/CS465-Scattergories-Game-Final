@@ -5,6 +5,8 @@ import { socket } from '../Socket';
 import Header from '../components/Header';
 import ClickButton from '../components/ClickButton';
 import SubmitButton from '../components/SubmitButton';
+import { socket } from '../Socket';
+import '../styles/styles.css';
 import BackButton from '../components/BackButton';
 
 export default function Home({ onRoomJoined }) {
