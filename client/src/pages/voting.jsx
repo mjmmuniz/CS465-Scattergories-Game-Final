@@ -6,90 +6,95 @@ import { round } from "../mock/votingdata";
 import "../styles/voting.css";
 import calculateScores from "../utils/scoring";
 import { useState } from "react";
+import Timer from "../components/timer";
 
 export default function Voting({ onFinish }) {
-  const [categoryIndex, setCategoryIndex] = useState(0);
-  const category = round.categories[categoryIndex];
-  const isLast = categoryIndex === round.categories.length - 1;
+  // const [categoryIndex, setCategoryIndex] = useState(0);
+  // const category = round.categories[categoryIndex];
+  // const isLast = categoryIndex === round.categories.length - 1;
 
   const [allVotes, setAllVotes] = useState({});
 
-  const getVotes = (playerId) => {
-    const categoryVotes = allVotes[category.id];
+  const getVotes = (categoryId, playerId) => {
+    const categoryVotes = allVotes[categoryId];
     if (!categoryVotes || !categoryVotes[playerId]) {
       return {};
     }
     return categoryVotes[playerId];
   };
 
-  //saing the vote
-  const handleVote = (playerId, index, choice) => {
-    const categoryVotes = allVotes[category.id] || {};
+  //saving the vote
+  const handleVote = (categoryId, playerId, index, choice) => {
+    const categoryVotes = allVotes[categoryId] || {};
     setAllVotes({
       ...allVotes,
-      [category.id]: {
+      [categoryId]: {
         ...categoryVotes,
-        [playerId]: { ...getVotes(playerId), [index]: choice },
+        [playerId]: { ...getVotes(categoryId, playerId), [index]: choice },
       },
     });
   };
 
   const handleSubmit = () => {
-    if (isLast) {
-      const points = calculateScores(round.categories, allVotes, round.players);
-      onFinish(points);
-      return;
-    }
-    setCategoryIndex(categoryIndex + 1);
+    const points = calculateScores(round.categories, allVotes, round.players);
+    onFinish(points);
   };
+
   //only shows other players answers
-  const otherAnswers = category.answers.filter((answer) => {
+  const getOtherAnswers = (category) => category.answers.filter((answer) => {
     if (answer.playerId === round.currentPlayerId) {
       return false;
     } else return true;
   });
 
   const getUserName = (playerId) => {
-    const player = round.players.find((p) => {
-      if (p.id === playerId) {
-        return true;
-      } else return false;
-    });
+    const player = round.players.find((p) => p.id === playerId);
     if (!player) {
       return "unknown player";
     } else return player.username;
   };
-
+  const SECONDS_PER_ANSWER = 10;
+  const answerCount = round.categories.reduce(
+    (total, category) => total + getOtherAnswers(category).length,
+    0,
+  );
+  const votingSeconds = answerCount * SECONDS_PER_ANSWER;
   return (
     <div className="voting-page">
       <h1>Voting</h1>
-      <p className="voting-subtitle">Choose whether the answer below fit the category.</p>
-      <div className="voting-instruction">
+      <p className="voting-subtitle">
+        Choose whether the answer below fit the category.
+      </p>
+      <Timer seconds={votingSeconds} onTimeUp={handleSubmit} />
+      <div className="voting-instructions">
         <p>
-          An answer is <strong>valid</strong> is it fits the category and starts with the letter <strong>{round.letter}</strong>
+          An answer is <strong>valid</strong> is it fits the category and starts
+          with the letter <strong>{round.letter}</strong>
         </p>
         <p>Vote on every answer before submitting</p>
       </div>
-
-      <h2 className="category-title">
-        <span className="category-number">
-          {round.categories.indexOf(category) + 1}
-        </span>
-        {category.name}
-      </h2>
-
-      {otherAnswers.map((answer) => (
-        <VoteCard
-          key={`${category.id}-${answer.playerId}`}
-          username={getUserName(answer.playerId)}
-          words={answer.words}
-          votes={getVotes(answer.playerId)}
-          onVote={(index, choice) => handleVote(answer.playerId, index, choice)}
-        />
+      {round.categories.map((category, i) => (
+        <section key={category.id} className="category-section">
+          <h2 className="category-title">
+            <span className="category-number">{i + 1}</span>
+            {category.name}
+          </h2>
+          {getOtherAnswers(category).map((answer) => (
+            <VoteCard
+              key={`${category.id}-${answer.playerId}`}
+              username={getUserName(answer.playerId)}
+              words={answer.words}
+              votes={getVotes(category.id, answer.playerId)}
+              onVote={(index, choice) =>
+                handleVote(category.id, answer.playerId, index, choice)
+              }
+            />
+          ))}
+        </section>
       ))}
 
       <button type="button" className="submit-button" onClick={handleSubmit}>
-        {isLast ? "see results" : "Submit votes"}
+        Submit votes
       </button>
     </div>
   );

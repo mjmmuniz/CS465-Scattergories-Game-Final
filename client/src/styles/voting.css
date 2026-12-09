@@ -3,7 +3,7 @@
   max-width: 460px;
   margin: 2rem auto;
   padding: 1.5rem;
-  background: #dabfc8;
+  background: #fffcfc;
   border-radius: 16px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   font-family: Arial, sans-serif;
@@ -16,9 +16,45 @@
 .voting-subtitle {
   margin: 0.25rem 0 1.25rem;
   color: #000000;
-  font-size: 0.75rem;
+  font-size: 0.85rem;
+}
+.timer {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0.5rem 0 1rem;
+}
+.voting-instructions {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  background: #d5d5d6;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  color: #000000;
+  text-align: left;
+}
+.voting-instructions p {
+  margin: 0.25rem 0;
+}
+.vote-word {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #A40016;
 }
 
+.vote-user {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #7d7d7d;
+  border: none;
+}
+
+.vote-row {
+  border-top: none;
+  padding: 0;
+}
 .category-title {
   display: flex;
   align-items: center;
@@ -27,7 +63,7 @@
 }
 
 .category-number {
-  background: #e63f90;
+  background: #A40016;
   color: #fff;
   border-radius: 6px;
   padding: 0.1rem 0.45rem;
@@ -52,7 +88,7 @@
 }
 .vote-user {
   margin: 0.15rem 0 0;
-  color: #333;
+  color: #000000;
   font-size: 0.95rem;
   font-weight: bold;
 
@@ -101,21 +137,8 @@
   padding: 0.75rem;
   border: none;
   border-radius: 10px;
-  background: #bf4765;
+  background: #A40016;
   color: #fff;
   font-weight: bold;
   cursor: pointer;
-}
-.voting-instructions {
-  margin-bottom: 1.25rem;
-  padding: 0.75rem 1rem;
-  background: #f5f2ff;
-  border-radius: 10px;
-  font-size: 0.5rem;
-  color: #555;
-  text-align: left;
-}
-
-.voting-instructions p {
-  margin: 0.25rem 0;
 }

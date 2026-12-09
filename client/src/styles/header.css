@@ -1,0 +1,23 @@
+/* --- HEADER STYLES --- */
+
+/* header banner */
+header {
+    grid-area: header;
+    background-color: var(--off-white);
+    margin: 0;
+    width: 100%;
+    max-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+}
+/* header content */
+.header-text {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    color: var(--red);
+    text-align: center;
+    font-size: 3.9rem;
+    margin: 0;
+}

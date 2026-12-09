@@ -15,7 +15,7 @@ export default function calculateScores(categories, allVotes, players) {
         if (!word) {
           return;
         }
-        if (playerVotes[i] === "invalid") {
+        if (playerVotes[i] === 'invalid') {
           return;
         }
         points[answer.playerId] += 1;

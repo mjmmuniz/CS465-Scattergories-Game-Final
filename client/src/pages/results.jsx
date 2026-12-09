@@ -1,9 +1,9 @@
 //sshows each players point after voiting
-import { round } from "../mock/votingdata";
-import "../styles/result.css";
+import { round } from '../mock/votingdata';
+import '../styles/result.css';
 
 export default function Results({ room, currSocketId, roundScores }) {
-  console.log("roundScore:", roundScores);
+  console.log('roundScore:', roundScores);
   const players = room
     ? room.players
     : round.players.map((p) => ({
@@ -20,9 +20,9 @@ export default function Results({ room, currSocketId, roundScores }) {
   const ranked = [...players].sort((a, b) => b.score - a.score);
 
   return (
-    <div className="results-page">
+    <div className='results-page'>
       <h1>Final Score</h1>
-      <p className="results-letter">
+      <p className='results-letter'>
         letter: <span>{letter}</span>
       </p>
 
@@ -31,27 +31,23 @@ export default function Results({ room, currSocketId, roundScores }) {
         const isWinner = i === 0;
 
         return (
-          <div key={player.id} className={isMe ? "score-row me" : "score-row"}>
-            <span className="rank">{i + 1}</span>
-            <span className="avatar">
-              {player.username.charAt(0).toUpperCase()}
-            </span>
-            <div className="player-info">
-              <p className="player-name">
+          <div key={player.id} className={isMe ? 'score-row me' : 'score-row'}>
+            <span className='rank'>{i + 1}</span>
+            <div className='player-info'>
+              <p className='player-name'>
                 {player.username}
-                {isMe && <span className="you"> (you)</span>}
+                {isMe && <span className='you'> (you)</span>}
               </p>
-              {isWinner && <span className="winner-tag"> Winner</span>}
+              {isWinner && <span className='winner-tag'> Winner</span>}
             </div>
-            <p className="points">
+            <p className='points'>
               {player.score} <small>pts</small>
             </p>
           </div>
         );
       })}
 
-      {/* visuals for the leader boarde here */}
-      <button type="button" className="results-button">
+      <button type='button' className='results-button'>
         Back Home
       </button>
     </div>
