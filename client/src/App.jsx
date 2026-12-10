@@ -5,6 +5,8 @@ import { useState, useEffect } from 'react';
 import { socket } from './Socket';
 import Home from './views/Home';
 import Lobby from './views/Lobby';
+import Voting from './pages/voting';
+import Results from './pages/results';
 import './styles/styles.css';
 import './styles/header.css';
 import './styles/home.css';
@@ -13,10 +15,11 @@ import './styles/lobby.css';
 import './styles/dice.css';
 
 export default function App() {
-  const [view, setView] = useState('home');         // home, lobby, gameplay, voting, results
-  const [room, setRoom] = useState(null);           // sets specific room
-  const [roomCode, setRoomCode] = useState(null);   // sets specific room code
-  const [roomError, setRoomError] = useState(null); // sets room error message
+  const [view, setView] = useState('home'); // home, lobby, gameplay, voting, results
+  const [room, setRoom] = useState(null);
+  const [roomCode, setRoomCode] = useState(null);
+  const [roomError, setRoomError] = useState(null);
+  const [roundScores, setRoundScores] = useState(null);
 
   // socket events
   useEffect(() => {
@@ -63,11 +66,7 @@ export default function App() {
   // view is lobby and room exists
   if (view === 'lobby' && room) {
     currView = (
-      <Lobby
-        room={room}
-        roomCode={roomCode}
-        currSocketId={socket.id}
-      />
+      <Lobby room={room} roomCode={roomCode} currSocketId={socket.id} />
     );
   }
 
@@ -89,12 +88,30 @@ export default function App() {
       </div>
     );
   }
-
+  if (view === 'voting') {
+    currView = (
+      <Voting
+        onFinish={(points) => {
+          setRoundScores(points);
+          setView('results');
+        }}
+      />
+    );
+  }
+  if (view === 'results') {
+    currView = (
+      <Results room={room} currSocketId={socket.id} roundScores={roundScores} onBackToLobby={() =>{
+        setRoundScores(null);
+        setView('lobby');
+      }} />
+    );
+  }
+  
   // passing handleRoomJoined function as a prop to Home
   return (
     <div>
       {currView}
       {roomError && <p role='alert'>{roomError}</p>}
     </div>
-  ); 
+  );
 }
