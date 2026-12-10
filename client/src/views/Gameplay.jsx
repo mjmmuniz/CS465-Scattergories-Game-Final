@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { socket } from '../Socket';
 import Header from '../components/Header';
 import '../styles/gameplay.css';
+import Timer from '../components/timer';
 
 export default function Gameplay({ room }) {
 	const [answers, setAnswers] = useState({});
