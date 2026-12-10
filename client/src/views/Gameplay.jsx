@@ -22,6 +22,12 @@ export default function Gameplay({ room }) {
 			<div className='gameplay-container'>
 			<Header />
 			<h2>The letter is <strong>{room.letter}</strong></h2>
+
+            <div className="game-timer">
+                <h3>TIME REMAINING</h3>
+            	<Timer seconds={180} onTimeUp={submitAnswers} />
+            </div>
+				
 			{room.categories.map((category, index) => (
 				<div className='category-row' key={index}>
 					<h2>{category.item}</h2>
@@ -36,7 +42,9 @@ export default function Gameplay({ room }) {
 				</div>
 			))}
 			</div>
-		<button type='button' onClick={submitAnswers}> Submit </button>
+		<div className='submit-answers-btn'>
+			<button type='button' onClick={submitAnswers}> Submit </button>
+		</div>
 		</main>
 	);
 }
