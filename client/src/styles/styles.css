@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* --- GLOBAL STYLES --- */
+
+/* global variables */
+:root {
+    --font-sans: 'Noto Sans', Arial, sans-serif;
+    --font-serif: 'Noto Serif', Georgia, serif;
+
+    --off-white: #F9F6F6;
+    --almost-black: #1E1D1B;
+    --red: #A40016;
+    --navy: #074069;
+    --green: #07511B;
+    --purple: #6F188C;
+    --yellow: #FFED9E;
+}
+
+/* body */
+body {
+    background-color: var(--off-white);
+    margin: 0;
+}
+
+/* back button item */
+.back-btn {
+    grid-area: back-btn;
+    background-color: var(--off-white);
+    color: var(--almost-black);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    text-decoration: underline;
+    border: none;
+    line-height: 2;
+    width: 6rem;
+}
+
+/* back button hover effect */
+.back-btn:hover {
+    color: var(--red);
+}
+
+/* placeholder for back button */
+.top-btn-gap {
+    grid-area: top-btn-gap;
+    box-sizing: border-box;
+    width: 100vw;
+    min-height: 50.4px;
+    max-height: 50.4px;
+    background-color: var(--off-white);
+}
+
+/* global button */
+button {
+    box-sizing: border-box;
+    border-radius: 999px;
+    padding: 0.75em 1.5em
+}
+
+/* global button hover effect */
+.button:hover {
+    opacity: 0.85;
+}
